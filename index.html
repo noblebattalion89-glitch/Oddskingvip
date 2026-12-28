@@ -1,0 +1,145 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OddsKing VIP</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071426;color:#fff;font-family:Arial;padding:15px 14px 95px}
+.gold{color:#ffc933}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{width:52px;height:52px;border:2px solid #ffc933;border-radius:50%;display:grid;place-items:center;font-weight:bold;background:#123d22}
+.card{background:#0b1d36;border:1px solid #8a6a16;border-radius:18px;padding:16px;margin:14px 0}
+button{background:#ffc933;border:0;border-radius:12px;padding:12px;font-weight:bold}.full{width:100%}
+input{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #345;background:#10233f;color:#fff}
+.page{display:none}.page.on{display:block}
+.bottom{position:fixed;left:0;right:0;bottom:0;height:72px;background:#081a31;border-top:2px solid #ffc933;display:flex;z-index:9999}
+.bottom button{flex:1;background:none;color:#fff;border-radius:0;font-size:13px}.bottom button.on{color:#ffc933}
+.info{display:flex;gap:8px}.info div{flex:1;background:#10233f;padding:11px 3px;border-radius:10px;text-align:center}
+.code{background:#0e2a52;border-radius:12px;padding:12px;margin-top:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid button{background:#10233f;color:#fff;border:1px solid #ffc933}
+.menu div{padding:16px 3px;border-bottom:1px solid #234}
+</style></head><body>
+<div class="row"><div class="row"><div class="logo">OK</div><div><div class="gold">Daily Match Odds & Tips</div><b>OddsKing VIP</b></div></div><div>🔔</div></div>
+<div id="adminBadge" style="display:none;background:#073d2a;color:#2ee59d;padding:10px;border-radius:12px;text-align:center;margin-top:12px">ADMIN MODE</div>
+
+<div id="matches" class="page on">
+<div class="card"><h3 class="gold">Welcome <span id="userName">Guest</span></h3><p id="vipStatus">VIP: Not active</p><p id="countdown"></p>
+<button class="full" onclick="showPage('vip')">👑 Unlock VIP</button></div>
+<div class="card row"><div><b>AI Predictor</b><br>Real + Virtual</div><button onclick="showPage('more');aiMenu()">Predict</button></div>
+<h3>🆓 Free Daily Odds 1.5 - 1.9</h3><div id="freeMatches"></div><div id="freeCodes"></div>
+<div class="card"><h3 class="gold">Place Bet Direct</h3><div class="grid" id="books"></div></div></div>
+
+<div id="codes" class="page"><h2>🎟 Booking Codes</h2><div id="allCodes"></div></div>
+
+<div id="vip" class="page"><h2>👑 VIP Plans</h2><p>Rate: $1 = <b id="rateText">168</b> LRD</p><div id="plans"></div>
+<div class="card"><h3 class="gold">Payment</h3><div id="payInfo"></div><br>
+<button class="full" onclick="submitPayment()">I Have Paid</button><br><br>
+<button class="full" onclick="whatsapp()">WhatsApp Support</button></div></div>
+
+<div id="stats" class="page"><h2>📊 Stats</h2>
+<div class="card"><h3 class="gold">Weekly Leader</h3><p>Top purchaser wins 500 LRD weekly.</p></div>
+<div class="card menu"><div class="row"><span>1. User One</span><b>2,000 LRD</b></div><div class="row"><span>2. User Two</span><b>1,600 LRD</b></div><div class="row"><span>3. User Three</span><b>1,200 LRD</b></div></div>
+<div class="card"><h3 class="gold">Record</h3><p id="record"></p></div></div>
+
+<div id="more" class="page"><h2>More</h2><div class="card menu">
+<div onclick="aiMenu()">AI Predictor &gt;</div><div onclick="tip('Football Tips')">Football Tips &gt;</div>
+<div onclick="tip('Virtual Tips')">Virtual Tips &gt;</div><div onclick="tip('Correct Score')">Correct Score &gt;</div>
+<div onclick="tip('Over 2.5')">Over 2.5 Goals &gt;</div><div onclick="history()">Payment History &gt;</div>
+<div onclick="whatsapp()">WhatsApp Support &gt;</div></div><div id="moreContent"></div></div>
+
+<div id="account" class="page"><h2>Account / Settings</h2>
+<div class="card"><input id="name" placeholder="Your Name"><input id="phone" placeholder="Phone">
+<input id="pass" type="password" placeholder="Password">
+<button class="full" onclick="register()">Register</button><br><br>
+<button class="full" onclick="login()">Login</button><br><br>
+<button class="full" onclick="logout()" style="background:#c62828;color:#fff">Logout</button></div>
+<div class="card"><h3 class="gold">Admin</h3><div id="adminArea">
+<button class="full" onclick="loginAdmin()">Open Admin</button></div></div></div>
+
+<nav class="bottom">
+<button class="nav on" onclick="showPage('matches',this)">⚽<br>Matches</button>
+<button class="nav" onclick="showPage('codes',this)">🎟<br>Codes</button>
+<button class="nav" onclick="showPage('vip',this)">👑<br>VIP</button>
+<button class="nav" onclick="showPage('stats',this)">📊<br>Stats</button>
+<button class="nav" onclick="showPage('more',this)">▦<br>More</button>
+<button class="nav" onclick="showPage('account',this)">⚙<br>Settings</button></nav>
+
+<script>
+var admin=false,user=null;
+var S=JSON.parse(localStorage.getItem('okS')||'null')||{rate:168,mtn:'Not set',orange:'Not set',bnb:'Not set',usdt:'Not set',wa:'',name:'OddsKing VIP'};
+var M=JSON.parse(localStorage.getItem('okM')||'null')||[
+{league:'Premier League',home:'Arsenal',away:'Chelsea',time:'Today 5:30 PM',pick:'Over 2.5',conf:'68%',odd:'1.85',score:'2-1',code:'FREE123'},
+{league:'La Liga',home:'Barcelona',away:'Atletico',time:'Today 8 PM',pick:'BTTS',conf:'66%',odd:'1.72',score:'2-1',code:'FREE123'},
+{league:'Virtual',home:'Real Madrid',away:'Bayern',time:'Today 8 PM',pick:'Home Win',conf:'70%',odd:'1.50',score:'3-2',code:'FREE123'}];
+var C=JSON.parse(localStorage.getItem('okC')||'null')||[
+{plan:'Free',book:'1xBet',title:'Free 1.5-1.9',odd:'1.70',code:'FREE123',status:'Pending'},
+{plan:'Daily',book:'1xBet',title:'Daily 2-3+',odd:'2.50',code:'DAILY123',status:'Pending'},
+{plan:'Weekly',book:'Bettomax',title:'Weekly 3-4+',odd:'3.50',code:'WEEK123',status:'Won'},
+{plan:'Monthly',book:'betPawa',title:'Monthly 4-5+',odd:'4.50',code:'MONTH123',status:'Pending'}];
+var P=[{n:'Daily',d:1,u:5,o:'2-3+'},{n:'Weekly',d:7,u:9,o:'3-4+'},{n:'Monthly',d:30,u:15,o:'4-5+'},{n:'3 Months',d:90,u:36,o:'4-5+'}];
+var B={'1xBet':'https://1xbet.com.lr','Bettomax':'https://bettomax-lbr.com','betPawa':'https://www.betpawa.lr','Nicebet':'https://www.nicebet.com.lr','SportyBet':'https://www.sportybet.com','Premier Bet':'https://www.premierbet.com.lr'};
+function e(id){return document.getElementById(id)}
+function save(){localStorage.setItem('okS',JSON.stringify(S));localStorage.setItem('okC',JSON.stringify(C));localStorage.setItem('okM',JSON.stringify(M))}
+function users(){return JSON.parse(localStorage.getItem('okU')||'[]')}
+function showPage(id,btn){
+var p=document.querySelectorAll('.page'),n=document.querySelectorAll('.nav'),i;
+for(i=0;i<p.length;i++)p[i].classList.remove('on');e(id).classList.add('on');
+for(i=0;i<n.length;i++)n[i].classList.remove('on');
+if(btn)btn.classList.add('on');else for(i=0;i<n.length;i++)if(n[i].innerHTML.toLowerCase().indexOf(id.slice(0,4))>-1)n[i].classList.add('on');
+window.scrollTo(0,0)}
+function vip(){return admin||(user&&user.until>Date.now())}
+function matchCard(m){return '<div class="card"><div class="row"><span>'+m.league+'</span><b class="gold">'+m.time+'</b></div><p style="text-align:center"><b>'+m.home+' vs '+m.away+'</b><br>Score: '+m.score+'</p><div class="info"><div>Pick<br><b>'+m.pick+'</b></div><div>Conf<br><b>'+m.conf+'</b></div><div>Odd<br><b class="gold">'+m.odd+'</b></div></div><div class="code row"><span>Code: <b>'+m.code+'</b></span><button onclick="copyBet(\''+m.code+'\',\'1xBet\')">Copy & Bet</button></div></div>'}
+function codeCard(c){var see=c.plan=='Free'||vip();
+return '<div class="card"><b class="gold">'+c.plan+' - '+c.status+'</b><h3>'+c.title+'</h3><p>'+c.book+' Odds <b class="gold">'+c.odd+'</b></p><div class="code">'+(see?c.book+' Code: <b>'+c.code+'</b><br><br><button class="full" onclick="copyBet(\''+c.code+'\',\''+c.book+'\')">Copy & Bet</button>':'🔒 VIP Hidden<br><br><button class="full" onclick="showPage(\'vip\')">Unlock VIP</button>')+'</div></div>'}
+function render(){
+e('rateText').innerHTML=S.rate;var h='',f='',a='',i;
+for(i=0;i<M.length;i++)h+=matchCard(M[i]);e('freeMatches').innerHTML=h;
+for(i=0;i<C.length;i++){a+=codeCard(C[i]);if(C[i].plan=='Free')f+=codeCard(C[i])}
+e('freeCodes').innerHTML=f;e('allCodes').innerHTML=a;
+h='';for(i=0;i<P.length;i++)h+='<div class="card"><h3 class="gold">'+P[i].n+' VIP</h3><p>Odds '+P[i].o+'<br>$'+P[i].u+' = <b>'+(P[i].u*S.rate).toLocaleString()+' LRD</b> / '+P[i].d+' days</p><button class="full" onclick="buy(\''+P[i].n+'\','+P[i].u+')">Buy</button></div>';
+e('plans').innerHTML=h;h='';for(var b in B)h+='<button onclick="openBook(\''+b+'\')">'+b+'</button>';e('books').innerHTML=h;
+e('payInfo').innerHTML='Name: '+S.name+'<br>MTN: '+S.mtn+'<br>Orange: '+S.orange+'<br>BnB: '+S.bnb+'<br>USDT: '+S.usdt;
+e('userName').innerHTML=user?user.name:'Guest';e('vipStatus').innerHTML=vip()?'VIP: Active 👑':'VIP: Not active';
+var w=0,l=0,p=0;for(i=0;i<C.length;i++)C[i].status=='Won'?w++:C[i].status=='Lost'?l++:p++;
+e('record').innerHTML='Won: '+w+'<br>Lost: '+l+'<br>Pending: '+p;
+if(user&&user.until>Date.now()){var d=user.until-Date.now();e('countdown').innerHTML='Ends in '+Math.floor(d/86400000)+'d '+Math.floor(d/3600000)%24+'h'}else e('countdown').innerHTML='';
+}
+function register(){var u=users();if(!e('name').value||!e('phone').value||!e('pass').value)return alert('Fill all');
+for(var i=0;i<u.length;i++)if(u[i].phone==e('phone').value)return alert('Login instead');
+user={name:e('name').value,phone:e('phone').value,pass:e('pass').value,until:0};u.push(user);localStorage.setItem('okU',JSON.stringify(u));render();alert('Registered');showPage('matches')}
+function login(){var u=users();for(var i=0;i<u.length;i++)if(u[i].phone==e('phone').value&&u[i].pass==e('pass').value)user=u[i];
+if(!user)return alert('Wrong login');render();alert('Welcome '+user.name);showPage('matches')}
+function logout(){user=null;admin=false;e('adminBadge').style.display='none';render()}
+function buy(n,u){alert(n+' $'+u+' = '+(u*S.rate).toLocaleString()+' LRD\nMTN '+S.mtn+'\nOrange '+S.orange+'\nBnB '+S.bnb+'\nUSDT '+S.usdt);submitPayment(n)}
+function submitPayment(plan){if(!user)return alert('Register first');plan=plan||prompt('Plan','Daily');if(!plan)return;
+var m=prompt('MTN, Orange, BnB, USDT'),t=prompt('Transaction ID');if(!m||!t)return;
+var pay=JSON.parse(localStorage.getItem('okPay')||'[]');pay.unshift({name:user.name,phone:user.phone,plan:plan,method:m,tid:t,status:'Pending'});
+localStorage.setItem('okPay',JSON.stringify(pay));alert('Submitted');whatsapp()}
+function history(){var pay=JSON.parse(localStorage.getItem('okPay')||'[]'),h='<h3>History</h3>';
+for(var i=0;i<pay.length;i++)h+='<div class="card">'+pay[i].plan+' - '+pay[i].method+'<br>'+pay[i].tid+'<br><b class="gold">'+pay[i].status+'</b></div>';
+e('moreContent').innerHTML=h||'No payment'}
+function tip(t){var h='<h3>'+t+'</h3>';for(var i=0;i<M.length;i++)h+=matchCard(M[i]);e('moreContent').innerHTML=h}
+function aiMenu(){e('moreContent').innerHTML='<div class="card"><button class="full" onclick="ai(\'Real\')">Real Football AI</button><br><br><button class="full" onclick="ai(\'Virtual\')">Virtual AI</button></div><div id="aiR"></div>'}
+function ai(type){var c=Number(prompt('How many matches?','4'));if(!c)return;var picks=[];
+for(var i=1;i<=c;i++){var m=prompt('Match '+i);if(!m)return;
+var h=Number(prompt(m+' Home odd')),d=Number(prompt(m+' Draw odd')),a=Number(prompt(m+' Away odd'));if(!h||!d||!a)return alert('Bad odds');
+var best=Math.min(h,d,a);picks.push({m:m,pick:best==h?'Home':best==d?'Draw':'Away',odd:best,conf:Math.round(100/best)})}
+picks.sort(function(x,y){return y.conf-x.conf});var total=1,html='';
+for(i=0;i<picks.length;i++){total*=picks[i].odd;html+='<div class="card"><b>'+picks[i].m+'</b><br>Pick <b class="gold">'+picks[i].pick+'</b> Odd '+picks[i].odd+' Conf '+picks[i].conf+'%</div>'}
+e('aiR').innerHTML=html+'<div class="card">Total Odds <b class="gold">'+total.toFixed(2)+'</b></div>'}
+function loginAdmin(){if(prompt('Admin Password')!=(localStorage.getItem('okPass')||'1234'))return alert('Wrong');
+admin=true;e('adminBadge').style.display='block';
+e('adminArea').innerHTML='<button class="full" onclick="adminSettings()">Payment Settings</button><br><br><button class="full" onclick="addCode()">Add Code</button><br><br><button class="full" onclick="addMatch()">Add Match</button><br><br><button class="full" onclick="approve()">Approve Payments</button><br><br><button class="full" onclick="changePass()">Change Password</button>';render()}
+function adminSettings(){S.name=prompt('Name',S.name)||S.name;S.rate=Number(prompt('Rate',S.rate)||S.rate);
+S.mtn=prompt('MTN',S.mtn)||S.mtn;S.orange=prompt('Orange',S.orange)||S.orange;S.bnb=prompt('BnB',S.bnb)||S.bnb;
+S.usdt=prompt('USDT',S.usdt)||S.usdt;S.wa=prompt('WhatsApp 231...',S.wa)||S.wa;save();render();alert('Saved')}
+function addCode(){var plan=prompt('Free,Daily,Weekly,Monthly','Daily'),book=prompt('Bookie','1xBet'),code=prompt('Code');if(!code)return;
+C.unshift({plan:plan,book:book,title:prompt('Title',plan),odd:prompt('Odds','2.50'),code:code,status:prompt('Pending,Won,Lost','Pending')});save();render();showPage('codes')}
+function addMatch(){var h=prompt('Home'),a=prompt('Away');if(!h||!a)return;
+M.unshift({league:prompt('League','Football'),home:h,away:a,time:prompt('Time','Today 8 PM'),pick:prompt('Pick','Home Win'),conf:prompt('Conf','70%'),odd:prompt('Odd','1.50'),score:prompt('Score','2-1'),code:prompt('Code','FREE123')});save();render();showPage('matches')}
+function approve(){var pay=JSON.parse(localStorage.getItem('okPay')||'[]'),u=users();
+for(var i=0;i<pay.length;i++)if(pay[i].status=='Pending'&&confirm('Approve '+pay[i].plan+' '+pay[i].name+'?')){
+pay[i].status='Approved';var days=pay[i].plan=='Daily'?1:pay[i].plan=='Weekly'?7:pay[i].plan=='Monthly'?30:90;
+for(var j=0;j<u.length;j++)if(u[j].phone==pay[i].phone){u[j].until=Math.max(Date.now(),u[j].until||0)+days*86400000;if(user&&user.phone==pay[i].phone)user=u[j]}}
+localStorage.setItem('okPay',JSON.stringify(pay));localStorage.setItem('okU',JSON.stringify(u));render();alert('Done')}
+function changePass(){var p=prompt('New password');if(p&&p.length>=4){localStorage.setItem('okPass',p);alert('Changed')}}
+function whatsapp(){S.wa?window.open('https://wa.me/'+S.wa):alert('Set WhatsApp in Admin')}
+function openBook(n){window.open(B[n])}
+function copyBet(c,b){if(navigator.clipboard)navigator.clipboard.writeText(c);alert('Copied '+c);openBook(b)}
+render();
+</script></body></html>
