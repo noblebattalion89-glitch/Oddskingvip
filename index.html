@@ -88,7 +88,7 @@ function codeCard(c){var see=c.plan=='Free'||vip();
 return '<div class="card"><b class="gold">'+c.plan+' - '+c.status+'</b><h3>'+c.title+'</h3><p>'+c.book+' Odds <b class="gold">'+c.odd+'</b></p><div class="code">'+(see?c.book+' Code: <b>'+c.code+'</b><br><br><button class="full" onclick="copyBet(\''+c.code+'\',\''+c.book+'\')">Copy & Bet</button>':'🔒 VIP Hidden<br><br><button class="full" onclick="showPage(\'vip\')">Unlock VIP</button>')+'</div></div>'}
 function render(){
 e('rateText').innerHTML=S.rate;var h='',f='',a='',i;
-for(i=0;i<M.length;i++)if(i>0)M[i].plan='VIP';h=matchCard(M[i]);e('freeMatches').innerHTML=h;
+for(i=0;i<M.length;i++){if(i>0)M[i].plan='VIP';h=matchCard(M[i]);e('freeMatches').innerHTML=h;
 for(i=0;i<C.length;i++){a+=codeCard(C[i]);if(C[i].plan=='Free')f+=codeCard(C[i])}
 e('freeCodes').innerHTML=f;e('allCodes').innerHTML=a;
 h='';for(i=0;i<P.length;i++)h+='<div class="card"><h3 class="gold">'+P[i].n+' VIP</h3><p>Odds '+P[i].o+'<br>$'+P[i].u+' = <b>'+(P[i].u*S.rate).toLocaleString()+' LRD</b> / '+P[i].d+' days</p><button class="full" onclick="buy(\''+P[i].n+'\','+P[i].u+')">Buy</button></div>';
