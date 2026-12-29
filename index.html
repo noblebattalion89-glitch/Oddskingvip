@@ -83,7 +83,7 @@ for(i=0;i<n.length;i++)n[i].classList.remove('on');
 if(btn)btn.classList.add('on');else for(i=0;i<n.length;i++)if(n[i].innerHTML.toLowerCase().indexOf(id.slice(0,4))>-1)n[i].classList.add('on');
 window.scrollTo(0,0)}
 function vip(){return admin||(user&&user.until>Date.now())}
-function matchCard(m){return '<div class="card"><div class="row"><span>'+m.league+'</span><b class="gold">'+m.time+'</b></div><p style="text-align:center"><b>'+m.home+' vs '+m.away+'</b><br>Score: '+m.score+'</p><div class="info"><div>Pick<br><b>'+m.pick+'</b></div><div>Conf<br><b>'+m.conf+'</b></div><div>Odd<br><b class="gold">'+m.odd+'</b></div></div><div class="code row"><span>Code: <b>'+m.code+'</b></span><button onclick="copyBet(\''+m.code+'\',\'1xBet\')">Copy & Bet</button></div></div>'}
+function matchCard(m){return '<div class="match"><h3>'+m.home+' vs '+m.away+'</h3><p>'+m.league+' | '+m.time+'</p><p class="pick">Pick: '+m.pick+'</p><p>Odds: '+m.odds+'</p></div>'}
 function codeCard(c){var see=c.plan=='Free'||vip();
 return '<div class="card"><b class="gold">'+c.plan+' - '+c.status+'</b><h3>'+c.title+'</h3><p>'+c.book+' Odds <b class="gold">'+c.odd+'</b></p><div class="code">'+(see?c.book+' Code: <b>'+c.code+'</b><br><br><button class="full" onclick="copyBet(\''+c.code+'\',\''+c.book+'\')">Copy & Bet</button>':'🔒 VIP Hidden<br><br><button class="full" onclick="showPage(\'vip\')">Unlock VIP</button>')+'</div></div>'}
 function render(){
