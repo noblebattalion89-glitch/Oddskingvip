@@ -122,7 +122,7 @@ var best=Math.min(h,d,a);picks.push({m:m,pick:best==h?'Home':best==d?'Draw':'Awa
 picks.sort(function(x,y){return y.conf-x.conf});var total=1,html='';
 for(i=0;i<picks.length;i++){total*=picks[i].odd;html+='<div class="card"><b>'+picks[i].m+'</b><br>Pick <b class="gold">'+picks[i].pick+'</b> Odd '+picks[i].odd+' Conf '+picks[i].conf+'%</div>'}
 e('aiR').innerHTML=html+'<div class="card">Total Odds <b class="gold">'+total.toFixed(2)+'</b></div>'}
-function loginAdmin(){if(prompt('Admin Password')!=(localStorage.getItem('okPass')||'1234'))return alert('Wrong');
+function loginAdmin(){if(prompt('Admin Password')!=(localStorage.getItem('okPass')||'1990'))return alert('Wrong');
 admin=true;e('adminBadge').style.display='block';
 e('adminArea').innerHTML='<button class="full" onclick="adminSettings()">Payment Settings</button><br><br><button class="full" onclick="addCode()">Add Code</button><br><br><button class="full" onclick="addMatch()">Add Match</button><br><br><button class="full" onclick="approve()">Approve Payments</button><br><br><button class="full" onclick="changePass()">Change Password</button>';render()}
 function adminSettings(){S.name=prompt('Name',S.name)||S.name;S.rate=Number(prompt('Rate',S.rate)||S.rate);
