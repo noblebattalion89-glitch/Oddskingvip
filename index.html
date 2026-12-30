@@ -4,6 +4,9 @@
 <title>OddsKing VIP</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b1220">
+<script>
+function showPage(id){var p=document.querySelectorAll(".page");for(var i=0;i<p.length;i++){p[i].classList.remove("active")}document.getElementById(id).classList.add("active");window.scrollTo(0,0)}
+</script>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0b1220;color:#fff;padding-bottom:80px}
 header{padding:18px;text-align:center;background:#111c33;position:sticky;top:0}
@@ -21,7 +24,7 @@ nav button{background:none;color:#fff;border-radius:0;margin:0;padding:14px 2px;
 </style></head><body>
 <header><div id="logo">👑 OddsKing VIP</div><div id="vipStatus">VIP: Not active</div></header>
 <section id="matches" class="page active"><h2>Matches</h2>
-<div class="card">⚽ Today's VIP Pick
+<div class="card">⚽ Today VIP Pick
 <div class="teams">
 <div><img src="https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg" alt="Real Madrid"><br><b>Real Madrid</b></div>
 <div class="vs">VS</div>
@@ -45,7 +48,7 @@ nav button{background:none;color:#fff;border-radius:0;margin:0;padding:14px 2px;
 <div class="card">Account<br><br><span id="accStatus">Guest - VIP not active</span></div>
 <div class="card">Support<br><br>Contact Admin on WhatsApp after payment with your screenshot and Device ID.</div></section>
 <section id="admin" class="page"><h2 class="gold">Admin</h2>
-<div class="card"><h3>Confirm Payment & Generate Code</h3>
+<div class="card"><h3>Confirm Payment and Generate Code</h3>
 <input id="custName" placeholder="Customer name / number">
 <input id="custDevice" placeholder="Customer Device ID">
 <select id="plan"><option value="1">Daily VIP</option><option value="7">Weekly VIP</option><option value="30">Monthly VIP</option></select>
@@ -59,7 +62,7 @@ nav button{background:none;color:#fff;border-radius:0;margin:0;padding:14px 2px;
 <button onclick="showPage('settings')">Settings</button>
 </nav>
 <script>
-const MATCH={tip:'Over 2.5 Goals @ 1.85'};
-const VIP_CODES='Booking Code: COMING SOON<br><br>Admin go update code here.';
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active')}
-function hash(str){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<str.length;i++){let c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}ng
+var TIP="Over 2.5 Goals @ 1.85";
+var VIP_CODES="Booking Code: COMING SOON<br><br>Admin go update code here.";
+function hash(str){var h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0;i<str.length;i++){var c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0)+"-"+(h1>>>0)}
+var taps
