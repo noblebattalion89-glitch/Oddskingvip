@@ -68,7 +68,7 @@ function makeCode(days){let exp=Date.now()+days*86400000;let e=exp.toString(36).
 function genCode(){let d=+document.getElementById('plan').value;let code=makeCode(d);document.getElementById('genOut').innerText='Code for '+document.getElementById('custName').value+': '+code}
 function activate(){let code=document.getElementById('actCode').value.trim().toUpperCase();let a=code.split('-');if(a.length!=4)return msg('Invalid code');let days=+a[1],e=a[2];let s=hash('OKVIP'+e+days).split('-')[0];let c=(+s).toString(36).toUpperCase().slice(0,6);let exp=parseInt(e,36);if(c!==a[3])return msg('Invalid code');if(Date.now()>exp)return msg('Code expired');localStorage.setItem('vipExp',exp);msg('VIP activated successfully');checkVIP()}
 function msg(t){document.getElementById('actMsg').innerText=t}
-function checkVIP(){let exp=+localStorage.getItem('vipExp');if(exp&&Date.now()<exp){let d=new Date(exp).toLocaleDateString();document.getElementById('vipStatus').innerText='VIP: Active until '+d;document.getElementById('accStatus').innerText='VIP active until '+d;document.getElementById('pick').classList.remove('locked')}}
+function checkVIP(){let exp=+localStorage.getItem('vipExp');if(exp&&Date.now()<exp){let d=new Date(exp).toLocaleDateString();document.getElementById('vipStatus').innerText='VIP: Active until '+d;document.getElementById('accStatus').innerText='VIP active until '+d;document.getElementById('pick').classList.remove('locked');document.querySelectorAll('.locked').forEach(e=>e.classList.remove('locked'))}}
 checkVIP();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}
 </script></body></html>
