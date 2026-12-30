@@ -71,4 +71,4 @@ function msg(t){document.getElementById('actMsg').innerText=t}
 function checkVIP(){let exp=+localStorage.getItem('vipExp');if(exp&&Date.now()<exp){let d=new Date(exp).toLocaleDateString();document.getElementById('vipStatus').innerText='VIP: Active until '+d;document.getElementById('accStatus').innerText='VIP active until '+d;document.getElementById('pick').classList.remove('locked');document.querySelectorAll('.locked').forEach(e=>e.classList.remove('locked'))}}
 checkVIP();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}
-</script></body></html>
+</script></body></html><!-- v2 -->
