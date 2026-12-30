@@ -20,15 +20,46 @@ nav button{background:none;color:#fff;border-radius:0;margin:0;padding:14px 2px;
 .vs{font-size:22px;font-weight:bold;color:#ffd700}
 </style></head><body>
 <header><div id="logo">👑 OddsKing VIP</div><div id="vipStatus">VIP: Not active</div></header>
-
 <section id="matches" class="page active"><h2>Matches</h2>
 <div class="card">⚽ Today's VIP Pick
 <div class="teams">
-<div><img id="homeLogo" alt=""><br><b id="homeTeam"></b></div>
+<div><img src="https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg" alt="Real Madrid"><br><b>Real Madrid</b></div>
 <div class="vs">VS</div>
-<div><img id="awayLogo" alt=""><br><b id="awayTeam"></b></div>
+<div><img src="https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg" alt="Barcelona"><br><b>Barcelona</b></div>
 </div>
 <div style="text-align:center"><span id="pick">🔒 VIP members only</span></div>
 <button id="unlockBtn" onclick="showPage('vip')">Unlock VIP</button></div></section>
-
-<section id="codes" class="page"><h2>Codes</h2><div class="card" id="codeBox">🔒 Booking codes na
+<section id="codes" class="page"><h2>Codes</h2><div class="card" id="codeBox">🔒 Booking codes na for VIP members only.</div></section>
+<section id="stats" class="page"><h2>Stats</h2><div class="card">Wins: 0<br>Losses: 0<br>Profit: 0</div></section>
+<section id="more" class="page"><h2>More</h2><div class="card">OddsKing VIP - Play responsibly. 18+</div></section>
+<section id="vip" class="page"><h2>VIP Plans</h2>
+<div class="card"><b>Daily VIP</b><button onclick="buy('Daily VIP')">Buy</button></div>
+<div class="card"><b>Weekly VIP</b><button onclick="buy('Weekly VIP')">Buy</button></div>
+<div class="card"><b>Monthly VIP</b><button onclick="buy('Monthly VIP')">Buy</button></div>
+<div class="card"><h3>Activate VIP</h3>
+<p>Your Device ID: <b id="deviceId" class="gold"></b></p>
+<p>Send this ID to Admin after payment.</p>
+<input id="actCode" placeholder="Enter activation code">
+<button onclick="activate()">Activate</button><p id="actMsg"></p></div></section>
+<section id="settings" class="page"><h2>Settings</h2>
+<div class="card">Account<br><br><span id="accStatus">Guest - VIP not active</span></div>
+<div class="card">Support<br><br>Contact Admin on WhatsApp after payment with your screenshot and Device ID.</div></section>
+<section id="admin" class="page"><h2 class="gold">Admin</h2>
+<div class="card"><h3>Confirm Payment & Generate Code</h3>
+<input id="custName" placeholder="Customer name / number">
+<input id="custDevice" placeholder="Customer Device ID">
+<select id="plan"><option value="1">Daily VIP</option><option value="7">Weekly VIP</option><option value="30">Monthly VIP</option></select>
+<button onclick="genCode()">Confirm Payment - Generate Code</button>
+<p id="genOut" class="green"></p></div></section>
+<nav>
+<button onclick="showPage('matches')">Matches</button>
+<button onclick="showPage('codes')">Codes</button>
+<button onclick="showPage('stats')">Stats</button>
+<button onclick="showPage('more')">More</button>
+<button onclick="showPage('settings')">Settings</button>
+</nav>
+<script>
+const MATCH={tip:'Over 2.5 Goals @ 1.85'};
+const VIP_CODES='Booking Code: COMING SOON<br><br>Admin go update code here.';
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function hash(str){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<str.length;i++){let c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}ng
