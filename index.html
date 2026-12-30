@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"> 
+<html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OddsKing VIP</title>
 <link rel="manifest" href="manifest.json">
@@ -14,61 +14,21 @@ button{background:#ffd700;border:0;padding:12px 18px;border-radius:10px;font-wei
 input,select{width:100%;padding:13px;border-radius:10px;border:0;margin-top:10px}
 nav{position:fixed;bottom:0;left:0;right:0;background:#111c33;display:flex}
 nav button{background:none;color:#fff;border-radius:0;margin:0;padding:14px 2px;font-size:13px}
-.locked{filter:blur(5px)}.gold{color:#ffd700}.green{color:#2ecc71}
+.gold{color:#ffd700}.green{color:#2ecc71}
+.teams{display:flex;align-items:center;justify-content:space-around;text-align:center;margin:15px 0}
+.teams img{width:70px;height:70px;object-fit:contain;background:#fff;border-radius:50%;padding:6px}
+.vs{font-size:22px;font-weight:bold;color:#ffd700}
 </style></head><body>
 <header><div id="logo">👑 OddsKing VIP</div><div id="vipStatus">VIP: Not active</div></header>
 
 <section id="matches" class="page active"><h2>Matches</h2>
-<div class="card">⚽ Today's VIP Pick<br><br><span id="pick" class="locked">Real Madrid vs Barcelona - Over 2.5 Goals @ 1.85</span>
-<button onclick="showPage('vip')">Unlock VIP</button></div></section>
+<div class="card">⚽ Today's VIP Pick
+<div class="teams">
+<div><img id="homeLogo" alt=""><br><b id="homeTeam"></b></div>
+<div class="vs">VS</div>
+<div><img id="awayLogo" alt=""><br><b id="awayTeam"></b></div>
+</div>
+<div style="text-align:center"><span id="pick">🔒 VIP members only</span></div>
+<button id="unlockBtn" onclick="showPage('vip')">Unlock VIP</button></div></section>
 
-<section id="codes" class="page"><h2>🎟️ Booking Codes</h2><div class="card locked"><h3>🎟️ 1xBet Code</h3><p>KRMVP</p></div><div class="card locked"><h3>🎟️ SportyBet Code</h3><p>UBFGGQ</p></div><div class="card locked"><h3>🎟️ BetPawa Code</h3><p>DMDVSGY</p></div></section>
-<section id="stats" class="page"><h2>Stats</h2><div class="card">Wins: 0<br>Losses: 0<br>Profit: 0</div></section>
-<section id="more" class="page"><h2>More</h2><div class="card">OddsKing VIP - Play responsibly. 18+</div></section>
-
-<section id="vip" class="page"><h2>VIP Plans</h2>
-<div class="card"><b>Daily VIP - $3 USD/USDT</b><br>or 504 LRD<br>Odds: 2+<br><br><button onclick="buy('Daily VIP - $3')">Buy Daily</button></div>
-<div class="card"><b>Weekly VIP - $6 USD/USDT</b><br>or 1,008 LRD<br>Odds: 2 to 3<br><br><button onclick="buy('Weekly VIP - $6')">Buy Weekly</button></div>
-<div class="card"><b>Monthly VIP - $10 USD/USDT</b><br>or 1,680 LRD<br>Odds: 3 to 4<br><br><button onclick="buy('Monthly VIP - $10')">Buy Monthly</button></div>
-<div class="card"><b>3 Months VIP - $30 USD/USDT</b><br>or 5,040 LRD<br>Odds: 4 to 5<br><br><button onclick="buy('3 Months VIP - $30')">Buy 3 Months</button></div>
-<div class="card"><h3>Activate VIP</h3>
-<input id="actCode" placeholder="Enter activation code">
-<button onclick="activate()">Activate</button><p id="actMsg"></p></div></section>
-
-<section id="settings" class="page"><h2>Settings</h2>
-<div class="card">Account<br><br><span id="accStatus">Guest - VIP not active</span></div>
-<div class="card">Support<br><br>Contact Admin on WhatsApp after payment with your screenshot.</div></section>
-
-<section id="admin" class="page"><h2 class="gold">Admin</h2>
-<div class="card"><h3>Confirm Payment & Generate Code</h3>
-<input id="custName" placeholder="Customer name / number">
-<select id="plan"><option value="1">Daily VIP</option><option value="7">Weekly VIP</option><option value="30">Monthly VIP</option><option value="90">3 Months VIP</option></select>
-<button onclick="genCode()">Confirm Payment - Generate Code</button>
-<p id="genOut" class="green"></p></div></section>
-
-<nav>
-<button onclick="showPage('matches')">Matches</button>
-<button onclick="showPage('codes')">Codes</button>
-<button onclick="showPage('stats')">Stats</button>
-<button onclick="showPage('more')">More</button>
-<button onclick="showPage('settings')">Settings</button>
-</nav>
-
-<script>
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active')}
-function hash(str){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<str.length;i++){let c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0)+'-'+(h1>>>0)}
-let taps=0;
-document.getElementById('logo').onclick=()=>{taps++;setTimeout(()=>taps=0,3000);if(taps>=5){taps=0;let p=prompt('Admin password');if(p&&hash(p)==='2331336928-2286385044'){showPage('admin')}else if(p){alert('Wrong password')}}};
-function buy(plan){
-let text='Hello OddsKing VIP, I want buy '+plan+'. I go send payment screenshot.';
-alert(plan+'\n\nName: Foday Kromah\nMTN MoMo: +231888815433\nOrange Money: +231777142512\nBNB Cash App: +231880709432\nUSDT TRC20: TZ29jXatkNRCauGQzUhaLGEik8wRBiKSDm\n\nAfter payment, send screenshot to WhatsApp: +231880709432');
-window.open('https://wa.me/231880709432?text='+encodeURIComponent(text),'_blank');
-}
-function makeCode(days){let exp=Date.now()+days*86400000;let e=exp.toString(36).toUpperCase();let s=hash('OKVIP'+e+days).split('-')[0];let c=(+s).toString(36).toUpperCase().slice(0,6);return 'OK-'+days+'-'+e+'-'+c}
-function genCode(){let d=+document.getElementById('plan').value;let code=makeCode(d);document.getElementById('genOut').innerText='Code for '+document.getElementById('custName').value+': '+code}
-function activate(){let code=document.getElementById('actCode').value.trim().toUpperCase();let a=code.split('-');if(a.length!=4)return msg('Invalid code');let days=+a[1],e=a[2];let s=hash('OKVIP'+e+days).split('-')[0];let c=(+s).toString(36).toUpperCase().slice(0,6);let exp=parseInt(e,36);if(c!==a[3])return msg('Invalid code');if(Date.now()>exp)return msg('Code expired');localStorage.setItem('vipExp',exp);msg('VIP activated successfully');checkVIP()}
-function msg(t){document.getElementById('actMsg').innerText=t}
-function checkVIP(){let exp=+localStorage.getItem('vipExp');if(exp&&Date.now()<exp){let d=new Date(exp).toLocaleDateString();document.getElementById('vipStatus').innerText='VIP: Active until '+d;document.getElementById('accStatus').innerText='VIP active until '+d;document.getElementById('pick').classList.remove('locked');document.querySelectorAll('.locked').forEach(e=>e.classList.remove('locked'))}}
-checkVIP();
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}
-</script></body></html><!-- v2 -->
+<section id="codes" class="page"><h2>Codes</h2><div class="card" id="codeBox">🔒 Booking codes na
