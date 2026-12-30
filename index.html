@@ -1,68 +1,9 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OddsKing VIP</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0b1220">
-<script>
-function showPage(id){var p=document.querySelectorAll(".page");for(var i=0;i<p.length;i++){p[i].classList.remove("active")}document.getElementById(id).classList.add("active");window.scrollTo(0,0)}
-</script>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0b1220;color:#fff;padding-bottom:80px}
-header{padding:18px;text-align:center;background:#111c33;position:sticky;top:0}
-#logo{font-size:28px;font-weight:bold;color:#ffd700;cursor:pointer}
-.page{display:none;padding:16px}.page.active{display:block}
-.card{background:#16233f;border-radius:14px;padding:16px;margin:12px 0}
-button{background:#ffd700;border:0;padding:12px 18px;border-radius:10px;font-weight:bold;width:100%;margin-top:10px}
-input,select{width:100%;padding:13px;border-radius:10px;border:0;margin-top:10px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#111c33;display:flex}
-nav button{background:none;color:#fff;border-radius:0;margin:0;padding:14px 2px;font-size:13px}
-.gold{color:#ffd700}.green{color:#2ecc71}
-.teams{display:flex;align-items:center;justify-content:space-around;text-align:center;margin:15px 0}
-.teams img{width:70px;height:70px;object-fit:contain;background:#fff;border-radius:50%;padding:6px}
-.vs{font-size:22px;font-weight:bold;color:#ffd700}
-</style></head><body>
-<header><div id="logo">👑 OddsKing VIP</div><div id="vipStatus">VIP: Not active</div></header>
-<section id="matches" class="page active"><h2>Matches</h2>
-<div class="card">⚽ Today VIP Pick
-<div class="teams">
-<div><img src="https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg" alt="Real Madrid"><br><b>Real Madrid</b></div>
-<div class="vs">VS</div>
-<div><img src="https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg" alt="Barcelona"><br><b>Barcelona</b></div>
-</div>
-<div style="text-align:center"><span id="pick">🔒 VIP members only</span></div>
-<button id="unlockBtn" onclick="showPage('vip')">Unlock VIP</button></div></section>
-<section id="codes" class="page"><h2>Codes</h2><div class="card" id="codeBox">🔒 Booking codes na for VIP members only.</div></section>
-<section id="stats" class="page"><h2>Stats</h2><div class="card">Wins: 0<br>Losses: 0<br>Profit: 0</div></section>
-<section id="more" class="page"><h2>More</h2><div class="card">OddsKing VIP - Play responsibly. 18+</div></section>
-<section id="vip" class="page"><h2>VIP Plans</h2>
-<div class="card"><b>Daily VIP</b><button onclick="buy('Daily VIP')">Buy</button></div>
-<div class="card"><b>Weekly VIP</b><button onclick="buy('Weekly VIP')">Buy</button></div>
-<div class="card"><b>Monthly VIP</b><button onclick="buy('Monthly VIP')">Buy</button></div>
-<div class="card"><h3>Activate VIP</h3>
-<p>Your Device ID: <b id="deviceId" class="gold"></b></p>
-<p>Send this ID to Admin after payment.</p>
-<input id="actCode" placeholder="Enter activation code">
-<button onclick="activate()">Activate</button><p id="actMsg"></p></div></section>
-<section id="settings" class="page"><h2>Settings</h2>
-<div class="card">Account<br><br><span id="accStatus">Guest - VIP not active</span></div>
-<div class="card">Support<br><br>Contact Admin on WhatsApp after payment with your screenshot and Device ID.</div></section>
-<section id="admin" class="page"><h2 class="gold">Admin</h2>
-<div class="card"><h3>Confirm Payment and Generate Code</h3>
-<input id="custName" placeholder="Customer name / number">
-<input id="custDevice" placeholder="Customer Device ID">
-<select id="plan"><option value="1">Daily VIP</option><option value="7">Weekly VIP</option><option value="30">Monthly VIP</option></select>
-<button onclick="genCode()">Confirm Payment - Generate Code</button>
-<p id="genOut" class="green"></p></div></section>
-<nav>
-<button onclick="showPage('matches')">Matches</button>
-<button onclick="showPage('codes')">Codes</button>
-<button onclick="showPage('stats')">Stats</button>
-<button onclick="showPage('more')">More</button>
-<button onclick="showPage('settings')">Settings</button>
-</nav>
-<script>
-var TIP="Over 2.5 Goals @ 1.85";
-var VIP_CODES="Booking Code: COMING SOON<br><br>Admin go update code here.";
-function hash(str){var h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0;i<str.length;i++){var c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0)+"-"+(h1>>>0)}
-var taps
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>OddsKing VIP</title><style>body{margin:0;font-family:Arial;background:#07130b;color:#fff;padding-bottom:75px}header{padding:18px;text-align:center;background:#0b2413}h1{color:gold;margin:0}.card{background:#102a18;margin:14px;padding:16px;border-radius:14px}button{background:gold;border:0;padding:13px;border-radius:10px;width:100%;font-weight:bold;margin:7px 0}input,select{width:92%;padding:12px;margin:7px 0;border-radius:9px;border:0}.page{display:none}.active{display:block}nav{position:fixed;bottom:0;left:0;right:0;background:#0b2413;display:flex}nav button{background:none;color:#fff}.small{color:#b7d8bf;font-size:13px}</style></head><body>
+<header><h1 id="logo">👑 OddsKing VIP</h1><p>Daily Football Tips</p></header>
+<div id="home" class="page active"><div class="card"><h2>Today Pick</h2><p id="pick">🔒 VIP only</p><p id="vipStatus" class="small">VIP: Not active</p><button id="unlockBtn" onclick="showPage('pricing')">Unlock VIP</button></div><div class="card"><h2>VIP Booking Codes</h2><p id="codeBox">🔒 Activate VIP to see codes</p></div></div>
+<div id="pricing" class="page"><div class="card"><h2>Pricing</h2><button onclick="buy('1 Day - $2')">1 Day - $2</button><button onclick="buy('7 Days - $5')">7 Days - $5</button><button onclick="buy('30 Days - $15')">30 Days - $15</button><p class="small">MTN +231888815433<br>Orange +231777142512<br>BNB +231880709432<br>USDT TRC20 TZ29jXatkNRCauGQzUhaLGEik8wRBiKSDm<br>Foday Kromah</p></div></div>
+<div id="account" class="page"><div class="card"><h2>My Account</h2><p>Device ID: <b id="deviceId"></b></p><p id="accStatus">VIP not active</p><input id="actCode" placeholder="Enter activation code"><button onclick="activate()">Activate VIP</button><p id="actMsg"></p></div></div>
+<div id="admin" class="page"><div class="card"><h2>Admin</h2><input id="custDevice" placeholder="Customer Device ID"><select id="plan"><option value="1">1 Day</option><option value="7">7 Days</option><option value="30">30 Days</option></select><button onclick="genCode()">Generate Code</button><p id="genOut"></p></div></div>
+<nav><button onclick="showPage('home')">Home</button><button onclick="showPage('pricing')">Pricing</button><button onclick="showPage('account')">Account</button></nav>
+<script>function showPage(id){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});document.getElementById(id).classList.add('active')}</script>
+<script src="app.js"></script></body></html>
