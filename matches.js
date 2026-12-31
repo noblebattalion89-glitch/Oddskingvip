@@ -1,12 +1,13 @@
 var nav=document.querySelector("nav")||document.body;
-var b=document.createElement("button");b.textContent="⚽ Matches";
+var b=document.createElement("button");b.textContent="Matches";
 b.style.cssText="background:none;border:0;color:inherit;font:inherit";
 nav.appendChild(b);
-var d=document.createElement("div");d.id="matchesPage";d.style.display="none";
-d.innerHTML="<h2 style='text-align:center'>⚽ Matches</h2><div id='matchesList'></div>";
+var d=document.createElement("div");d.id="okvPage";d.style.display="none";
+d.innerHTML="<h2 style='text-align:center'>⚽ Matches</h2><div id='okvList'></div>";
 document.body.appendChild(d);
 b.onclick=function(){
- document.querySelectorAll("main,section").forEach(x=>x.style.display="none");
+ document.querySelectorAll("main,section,.page").forEach(x=>x.style.display="none");
+ var old=document.getElementById("matchesPage");if(old)old.style.display="none";
  d.style.display="block";window.scrollTo(0,0);load();
 };
 const L=[["Premier League",4328],["La Liga",4335],["Champions League",4480]];
@@ -49,7 +50,7 @@ window.okvPick=function(id,home,away,p){
  alert("Today Pick saved 👑\n"+home+" vs "+away+"\n"+p+" • Pending ⏳");
 };
 async function load(){
- let box=document.getElementById("matchesList");box.innerHTML="Loading matches...";
+ let box=document.getElementById("okvList");box.innerHTML="Loading matches...";
  let html="";
  for(let [name,id] of L){
   try{
