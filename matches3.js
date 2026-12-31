@@ -50,28 +50,34 @@ window.okvPick=function(id,home,away,p){
  alert("Today Pick saved 👑\n"+home+" vs "+away+"\n"+p+" • Pending ⏳");
 };
 async function load(){
- let box=document.getElementById("okvList");box.innerHTML="Loading matches...";
- let html="";
- for(let [name,id] of L){
-  try{
-   let r=await fetch("https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id="+id);
-   let j=await r.json();let ev=(j.events||[]).slice(0,10);
-   html+="<h3 style='margin:18px 12px 8px'>"+name+"</h3>";
-   if(!ev.length)html+="<p style='margin:12px'>No upcoming match</p>";
-   ev.forEach(e=>{
-    let h=e.strHomeTeam,a=e.strAwayTeam;
-    let btn=p=>"<button onclick=\"okvPick('"+e.idEvent+"','"+h.replace(/'/g,"")+"','"+a.replace(/'/g,"")+"','"+p+"')\" style='margin:3px;padding:8px;border:0;border-radius:8px;background:#f59e0b;font-weight:bold'>"+p+"</button>";
-    html+="<div style='background:#1f2937;color:#fff;padding:12px;border-radius:12px;margin:8px 12px'>"
-    +"<div style='display:flex;justify-content:space-between;align-items:center;text-align:center'>"
-    +"<div style='flex:1'><img src='"+(e.strHomeTeamBadge||"")+"' width='45'><br>"+h+"</div><b>VS</b>"
-    +"<div style='flex:1'><img src='"+(e.strAwayTeamBadge||"")+"' width='45'><br>"+a+"</div></div>"
-    +"<div style='text-align:center;opacity:.8;margin:6px'>"+e.dateEvent+" "+(e.strTime||"")+"</div>"
-    +"<div style='text-align:center'><b>Make Today Pick:</b><br>"
-    +btn("Home Win")+btn("Draw")+btn("Away Win")+btn("Over 2.5")+btn("Under 2.5")
-    +"</div></div>";
-   });
-  }catch(e){html+="<p style='margin:12px'>"+name+" no load</p>";}
- }
- box.innerHTML=html;check();
+let box=document.getElementById("okvList");
+if(!box)return;
+box.innerHTML="<p style='text-align:center'>Loading matches...</p>";
+let codes={"Premier League":"eng.1","La Liga":"esp.1","Champions League":"uefa.champions"};
+let fmt=d=>d.toISOString().slice(0,10).replaceAll("-","");
+let now=new Date(),end=new Date(Date.now()+7*864e5);
+let html="";
+for(let [name,id] of L){
+try{
+let r=await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/"+codes[name]+"/scoreboard?dates="+fmt(now)+"-"+fmt(end));
+let d=await r.json();
+html+="<h3 style='text-align:center;color:#FFD700;margin:18px 0 8px'>"+name+"</h3>";
+let ev=(d.events||[]).slice(0,10);
+if(!ev.length)html+="<p style='margin:12px'>No match this week</p>";
+ev.forEach(e=>{
+let c=e.competitions[0].competitors;
+let h=c[0].team.displayName,a=c[1].team.displayName;
+html+="<div style='background:#111;border:1px solid #FFD700;border-radius:14px;padding:14px;margin:12px'>"
++"<div style='display:flex;justify-content:space-between;align-items:center;text-align:center'>"
++"<div style='flex:1'><img src='"+(c[0].team.logo||"")+"' width='45'><br>"+h+"</div><b>VS</b>"
++"<div style='flex:1'><img src='"+(c[1].team.logo||"")+"' width='45'><br>"+a+"</div></div>"
++"<div style='text-align:center;opacity:.8;margin:6px'>"+e.date.slice(0,10)+" "+e.date.slice(11,16)+"</div>"
++"<div style='text-align:center'><b>Make Today Pick:</b><br>"
++btn("Home Win")+btn("Draw")+btn("Away Win")+btn("Over 2.5")+btn("Under 2.5")
++"</div></div>";
+});
+}catch(e){html+="<p style='margin:12px'>"+name+" no load</p>";}
+}
+box.innerHTML=html;check();
 }
 load();
