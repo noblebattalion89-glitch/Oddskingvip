@@ -107,7 +107,7 @@ function loadVipCodes(){
 fetch('https://docs.google.com/spreadsheets/d/1vIj3dWBISo9OuXxHJ4F01E9qSbCBDZgG2ebntzDHs8M/gviz/tq?tqx=out:csv')
 .then(r=>r.text()).then(t=>{let rows=t.trim().split('\n').slice(1),h='';
 rows.forEach(r=>{let c=r.split(',').map(x=>x.replaceAll('"','').trim());
-if(c[0])h+=`<div class="card vip"><h3>${c[1]||'VIP Ticket'}</h3><p>${c[2]||''}</p><h2>${c[0]}</h2><button onclick="navigator.clipboard.writeText('${c[0]}');alert('Copied!')">Copy Code</button></div>`});
+if(c[0])h+=`<div class="card vip"><h3>${c[1]||'VIP Ticket'}</h3><p>${c[2]||''}</p><h2>${c[0]}</h2><p>${c[3]||''}</p><button onclick="navigator.clipboard.writeText('${c[0]}');alert('Copied!')">Copy Code</button></div>`});
 document.getElementById('vipCodes').innerHTML=h||'<div class="card">No VIP ticket yet today.</div>'})
 .catch(()=>document.getElementById('vipCodes').innerHTML='<div class="card">VIP ticket no load. Check internet.</div>')}
 const leagues=[{name:'Premier League',id:'eng.1'},{name:'La Liga',id:'esp.1'},{name:'Champions League',id:'uefa.champions'},{name:'Serie A',id:'ita.1'},{name:'Bundesliga',id:'ger.1'},{name:'Ligue 1',id:'fra.1'}];
