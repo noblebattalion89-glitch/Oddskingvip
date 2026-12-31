@@ -105,5 +105,16 @@ b.classList.add('active');
 }
 load(0);
 </script>
-</body>
+<script>
+fetch('https://docs.google.com/spreadsheets/d/1vIj3dWBISo9OuXxHJ4F01E9qSbCBDZgG2ebntzDHs8M/gviz/tq?tqx=out:csv')
+.then(r=>r.text()).then(t=>{
+let rows=t.trim().split('\n').slice(1);
+let h='<div class="card"><h2>🎟️ Booking Codes</h2></div>';
+rows.forEach(r=>{
+let c=r.split(',').map(x=>x.replaceAll('"','').trim());
+if(c[0])h+=`<div class="card"><h3>${c[1]||'Booking Code'}</h3><p>${c[2]||''}</p><h2>${c[0]}</h2><button onclick="navigator.clipboard.writeText('${c[0]}');alert('Copied!')">Copy Code</button></div>`;
+});
+document.getElementById('codes').innerHTML=h;
+}).catch(e=>{});
+</script>/body>
 </html>
