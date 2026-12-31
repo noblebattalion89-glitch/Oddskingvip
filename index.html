@@ -70,3 +70,56 @@ input,select{width:100%;padding:12px;border-radius:10px;border:none;box-sizing:b
 <button onclick="saveName()">Save</button></div></div>
 
 <div id="admin" class="page"><div class="card"><h2 class="gold">👑 Admin</h2>
+<input id="custName" placeholder="Customer name / number">
+<select id="plan"><option value="1">Daily VIP</option><option value="7">Weekly VIP</option><option value="30">Monthly VIP</option></select>
+<button onclick="genCode()">Confirm Payment - Generate Code</button>
+<p id="genOut" class="green"></p></div></div>
+
+<div class="bottom">
+<button class="active" onclick="show('home',this)">🏠<br>Home</button>
+<button onclick="show('price',this)">💎<br>Price</button>
+<button onclick="show('codes',this)">🎟️<br>Codes</button>
+<button onclick="show('more',this)">➕<br>More</button>
+<button onclick="show('settings',this)">⚙️<br>Settings</button></div>
+
+<button onclick="navigator.share({title:'OddsKing VIP',text:'Join OddsKing VIP 👑',url:'https://noblebattalion89-glitch.github.io/Oddskingvip/'})" style="position:fixed;bottom:90px;right:20px;background:gold;color:#000;padding:14px 18px;border-radius:30px;font-weight:bold;z-index:99">📤 Share App</button>
+
+<script>
+function show(id,b){document.querySelectorAll('.page').forEach(x=>x.classList.remove('show'));document.getElementById(id).classList.add('show');document.querySelectorAll('.bottom button').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');window.scrollTo(0,0)}
+function buy(p){window.open('https://wa.me/231880709432?text='+encodeURIComponent('Hello OddsKing VIP, I want '+p+'. I go send payment screenshot.'))}
+function saveName(){let n=document.getElementById('nameInput').value.trim();if(!n)return alert('Enter name');localStorage.setItem('userName',n);showWelcome();alert('Saved!')}
+function showWelcome(){let n=localStorage.getItem('userName');document.getElementById('welcome').textContent=n?'Welcome, '+n+' 👑':'';if(n)document.getElementById('nameInput').value=n}
+function hash(s){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){let c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return(h2>>>0)+'-'+(h1>>>0)}
+let taps=0;document.getElementById('logo').onclick=()=>{taps++;setTimeout(()=>taps=0,3000);if(taps>=5){taps=0;let p=prompt('Admin password');if(p&&hash(p)==='2331336928-2286385044')show('admin');else if(p)alert('Wrong password')}};
+function makeCode(days){let e=(Date.now()+days*86400000).toString(36).toUpperCase();let c=(+hash('OKVIP'+e+days).split('-')[0]).toString(36).toUpperCase().slice(0,6);return'OK-'+days+'-'+e+'-'+c}
+function genCode(){document.getElementById('genOut').innerText='Code for '+document.getElementById('custName').value+': '+makeCode(+document.getElementById('plan').value)}
+function activate(){let a=document.getElementById('actCode').value.trim().toUpperCase().split('-');let m=document.getElementById('actMsg');
+if(a.length!=4)return m.innerText='❌ Invalid code';
+let days=+a[1],e=a[2],c=(+hash('OKVIP'+e+days).split('-')[0]).toString(36).toUpperCase().slice(0,6),exp=parseInt(e,36);
+if(c!==a[3])return m.innerText='❌ Invalid code';
+if(Date.now()>exp)return m.innerText='❌ Code expired';
+localStorage.setItem('vipExp',exp);m.innerText='✅ VIP activated!';checkVIP()}
+function checkVIP(){let exp=+localStorage.getItem('vipExp');
+if(exp&&Date.now()<exp){document.getElementById('vipStatus').innerText='VIP: Active until '+new Date(exp).toLocaleDateString()+' ✅';
+document.getElementById('vipTicket').innerHTML='<p class="green">✅ VIP open. Go Codes page see today VIP ticket.</p>';
+loadVipCodes()}}
+function loadVipCodes(){
+fetch('https://docs.google.com/spreadsheets/d/1vIj3dWBISo9OuXxHJ4F01E9qSbCBDZgG2ebntzDHs8M/gviz/tq?tqx=out:csv')
+.then(r=>r.text()).then(t=>{let rows=t.trim().split('\n').slice(1),h='';
+rows.forEach(r=>{let c=r.split(',').map(x=>x.replaceAll('"','').trim());
+if(c[0])h+=`<div class="card vip"><h3>${c[1]||'VIP Ticket'}</h3><p>${c[2]||''}</p><h2>${c[0]}</h2><button onclick="navigator.clipboard.writeText('${c[0]}');alert('Copied!')">Copy Code</button></div>`});
+document.getElementById('vipCodes').innerHTML=h||'<div class="card">No VIP ticket yet today.</div>'})
+.catch(()=>document.getElementById('vipCodes').innerHTML='<div class="card">VIP ticket no load. Check internet.</div>')}
+const leagues=[{name:'Premier League',id:'eng.1'},{name:'La Liga',id:'esp.1'},{name:'Champions League',id:'uefa.champions'},{name:'Serie A',id:'ita.1'},{name:'Bundesliga',id:'ger.1'},{name:'Ligue 1',id:'fra.1'}];
+let current=0;
+function buttons(){document.getElementById('btns').innerHTML=leagues.map((l,i)=>'<button class="'+(i==current?'active':'')+'" onclick="load('+i+')">'+l.name+'</button>').join('')}
+async function load(i){current=i;buttons();const l=leagues[i],app=document.getElementById('app');app.innerHTML='Loading '+l.name+'...';
+try{const d=await(await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+l.id+'/scoreboard')).json(),games=d.events||[];
+let html='<div class="card"><h2>'+l.name+' ('+games.length+')</h2>';if(!games.length)html+='<p>No matches this week</p>';
+games.forEach(g=>{const c=g.competitions[0].competitors,home=c.find(x=>x.homeAway=='home'),away=c.find(x=>x.homeAway=='away');
+html+='<div class="match"><div class="teams"><div class="team"><img src="'+home.team.logo+'"><br><b>'+home.team.displayName+'</b></div><b>VS</b><div class="team"><img src="'+away.team.logo+'"><br><b>'+away.team.displayName+'</b></div></div><small>'+new Date(g.date).toLocaleString()+' - '+g.status.type.shortDetail+'</small><div class="odds"><button onclick="pick(this)">1</button><button onclick="pick(this)">X</button><button onclick="pick(this)">2</button></div></div>'});
+app.innerHTML=html+'</div>'}catch(e){app.innerHTML='<div class="card">'+l.name+' no load</div>'}}
+function pick(b){b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active')}
+showWelcome();checkVIP();load(0);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
