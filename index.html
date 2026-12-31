@@ -22,7 +22,7 @@ let html='';
 for(const l of leagues){
 html+='<div class="card"><h2>'+l.name+'</h2>';
 try{
-const r=await fetch('https://www.thesportsdb.com/api/v1/json/3/eventsnextleague.php?id='+l.id);
+const r=await fetch('https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id='+l.id);
 const d=await r.json();
 const games=d.events||[];
 if(!games.length)html+='<p>No upcoming matches</p>';
