@@ -1,125 +1,72 @@
 <!DOCTYPE html>
-<html>
-<head>
+<html><head>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OddsKing VIP</title><link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/jpeg" href="IMG-20261231-WA2005.jpg">
 <meta name="theme-color" content="#0b0f19">
 <style>
 body{background:#0b0f19;color:#fff;font-family:Arial;margin:0;padding:14px;padding-bottom:90px}
-h1{text-align:center;color:gold}
+h1{text-align:center;color:gold;margin-bottom:4px}
+#welcome{text-align:center;color:#ffd700;font-weight:bold}
+#vipStatus{text-align:center;color:#aaa;font-size:13px;margin:4px}
 .btns{display:flex;gap:8px;overflow:auto;padding:8px 0}
 button{background:#1d2942;color:#fff;border:1px solid gold;padding:10px 14px;border-radius:20px;white-space:nowrap}
 button.active{background:gold;color:#000;font-weight:bold}
 .card{background:#151c2e;padding:14px;margin:12px 0;border-radius:14px}
+.free{border:2px solid #2ecc71}.vip{border:2px solid gold}
 .match{padding:12px 0;border-bottom:1px solid #333}
 .teams{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:center}
 .team{flex:1}.team img{width:52px;height:52px;object-fit:contain}
-small{color:#aaa}.odds{display:flex;gap:8px;margin-top:10px}
-.odds button{flex:1;border-radius:10px}
+small{color:#aaa}.odds{display:flex;gap:8px;margin-top:10px}.odds button{flex:1;border-radius:10px}
 .page{display:none}.page.show{display:block}
 .bottom{position:fixed;left:0;right:0;bottom:0;background:#111827;display:flex;border-top:1px solid gold;z-index:99}
 .bottom button{flex:1;background:none;border:none;border-radius:0;padding:10px 2px;font-size:12px}
 .bottom button.active{background:gold;color:#000}
 .price{font-size:28px;color:gold;font-weight:bold}
-input{width:100%;padding:12px;border-radius:10px;border:none;box-sizing:border-box}
-</style>
-</head>
-<body>
-<h1>👑 OddsKing VIP</h1>
+input,select{width:100%;padding:12px;border-radius:10px;border:none;box-sizing:border-box;margin:8px 0}
+.gold{color:gold}.green{color:#2ecc71}
+</style></head><body>
+
+<h1 id="logo">👑 OddsKing VIP</h1>
+<div id="welcome"></div><div id="vipStatus">VIP: Not active 🔒</div>
 
 <div id="home" class="page show">
-<div class="btns" id="btns"></div>
-<div id="app">Loading matches...</div>
+<div class="card free"><h2>🆓 FREE GAME OF THE DAY</h2>
+<p>⚽ <b>West Sydney Wanderers vs Macarthur Sydney</b></p>
+<p>🎯 Pick: <b>Home Win</b></p><p>📈 Odds: <b class="green">1.617</b></p>
+<p>🕗 8:00 AM &nbsp; 📅 1/1/2027</p></div>
+
+<div class="card vip"><h2>👑 VIP TICKET</h2><div id="vipTicket">
+<p>🔒 Locked. Pay for VIP, then enter code wey Admin send give you.</p>
+<button onclick="show('codes',document.querySelectorAll('.bottom button')[2])">Unlock VIP</button>
+</div></div>
+
+<div class="btns" id="btns"></div><div id="app">Loading matches...</div>
 </div>
 
 <div id="price" class="page">
-<div class="card"><h2>💎 Daily VIP</h2><p class="price">$3</p><p>Or equivalent in Liberian Dollars (LRD)</p><button onclick="window.open('https://wa.me/231880709432?text=Hello%20OddsKing%20VIP%2C%20I%20want%20Daily%20VIP%20%243')">Join VIP</button></div>
-<div class="card"><h2>🔥 Weekly VIP</h2><p class="price">$5</p><p>Or equivalent in Liberian Dollars (LRD)</p><button onclick="window.open('https://wa.me/231880709432?text=Hello%20OddsKing%20VIP%2C%20I%20want%20Weekly%20VIP%20%245')">Join VIP</button></div>
-<div class="card"><h2>👑 Monthly VIP</h2><p class="price">$20</p><p>Or equivalent in Liberian Dollars (LRD)</p><button onclick="window.open('https://wa.me/231880709432?text=Hello%20OddsKing%20VIP%2C%20I%20want%20Monthly%20VIP%20%2420')">Join VIP</button></div>
-<div class="card"><h2>💳 Payment Details</h2><p><b>Agent Name:</b> Foday Kromah</p><p><b>MTN:</b> +231880709432</p><p><b>Orange:</b> +231777142512</p><p><b>BNB Cash App:</b> +231880709432</p><p><b>Crypto (TRC20):</b><br><small>TZ29jXatkNRCauGQzUhaLGEik8wRBiKSDm</small></p><button onclick="navigator.clipboard.writeText('TZ29jXatkNRCauGQzUhaLGEik8wRBiKSDm');alert('Wallet copied!')">Copy Crypto Wallet</button><p>After payment, send screenshot to WhatsApp.</p></div>
+<div class="card"><h2>💎 Daily VIP</h2><p class="price">$3</p><p>Or equivalent in LRD</p><button onclick="buy('Daily VIP $3')">Join VIP</button></div>
+<div class="card"><h2>🔥 Weekly VIP</h2><p class="price">$5</p><p>Or equivalent in LRD</p><button onclick="buy('Weekly VIP $5')">Join VIP</button></div>
+<div class="card"><h2>👑 Monthly VIP</h2><p class="price">$20</p><p>Or equivalent in LRD</p><button onclick="buy('Monthly VIP $20')">Join VIP</button></div>
+<div class="card"><h2>💳 Payment Details</h2><p><b>Agent Name:</b> Foday Kromah</p><p><b>MTN:</b> +231880709432</p><p><b>Orange:</b> +231777142512</p><p><b>BNB Cash App:</b> +231880709432</p><p><b>Crypto (TRC20):</b><br><small>TZ29jXatkNRCauGQzUhaLGEik8wRBiKSDm</small></p>
+<button onclick="navigator.clipboard.writeText('TZ29jXatkNRCauGQzUhaLGEik8wRBiKSDm');alert('Wallet copied!')">Copy Crypto Wallet</button>
+<p>After payment, send screenshot to WhatsApp. Admin go send your activation code.</p></div>
 </div>
 
 <div id="codes" class="page">
-<div class="card"><h2>🎟️ Booking Codes</h2><p>Today Code: <b>ODDSKING123</b></p><button onclick="navigator.clipboard.writeText('ODDSKING123');alert('Copied!')">Copy Code</button></div>
+<div class="card"><h2>🔑 Activate VIP</h2>
+<input id="actCode" placeholder="Enter code from Admin">
+<button onclick="activate()">Activate</button><p id="actMsg"></p></div>
+<div id="vipCodes"><div class="card"><h2>🎟️ VIP Booking Codes</h2><p>🔒 Locked until VIP activation.</p></div></div>
 </div>
 
-<div id="more" class="page">
-<div class="card"><h2>➕ More</h2><p>📊 Results</p><p>🔥 Sure 2 Odds</p><p>⚽ Correct Score</p><p>📞 Contact Admin</p></div>
-</div>
+<div id="more" class="page"><div class="card"><h2>➕ More</h2>
+<p>📊 Yesterday Results ✅<br><br>Aston Villa vs Liverpool<br>Pick: Over 2.5<br>Score: 2-5 ✅ Won<br><br>Manchester United vs Sunderland<br>Pick: Over 1.5<br>Score: 2-0 ✅ Won</p>
+<p>🔥 Sure 2 Odds<br>🔒 VIP only</p><p>⭐ Banker of the Day<br>🔒 VIP only</p>
+<p>📞 <a href="https://wa.me/231880709432" style="color:gold">Chat Admin on WhatsApp</a></p></div></div>
 
-<div id="settings" class="page">
-<div class="card"><h2>⚙️ Settings</h2><p>Your Name</p><input placeholder="Enter name"><br><br><button onclick="alert('Saved!')">Save</button></div>
-</div>
+<div id="settings" class="page"><div class="card"><h2>⚙️ Settings</h2>
+<p>Your Name</p><input id="nameInput" placeholder="Enter name">
+<button onclick="saveName()">Save</button></div></div>
 
-<div class="bottom">
-<button class="active" onclick="show('home',this)">🏠<br>Home</button>
-<button onclick="show('price',this)">💎<br>Price</button>
-<button onclick="show('codes',this)">🎟️<br>Codes</button>
-<button onclick="show('more',this)">➕<br>More</button>
-<button onclick="show('settings',this)">⚙️<br>Settings</button>
-</div>
-
-<script>
-function show(id,b){
-document.querySelectorAll('.page').forEach(x=>x.classList.remove('show'));
-document.getElementById(id).classList.add('show');
-document.querySelectorAll('.bottom button').forEach(x=>x.classList.remove('active'));
-b.classList.add('active');window.scrollTo(0,0);
-}
-const leagues=[
-{name:'Premier League',id:'eng.1'},
-{name:'La Liga',id:'esp.1'},
-{name:'Champions League',id:'uefa.champions'},
-{name:'Serie A',id:'ita.1'},
-{name:'Bundesliga',id:'ger.1'},
-{name:'Ligue 1',id:'fra.1'}
-];
-let current=0;
-function buttons(){
-document.getElementById('btns').innerHTML=leagues.map((l,i)=>'<button class="'+(i==current?'active':'')+'" onclick="load('+i+')">'+l.name+'</button>').join('');
-}
-async function load(i){
-current=i;buttons();
-const l=leagues[i],app=document.getElementById('app');
-app.innerHTML='Loading '+l.name+'...';
-try{
-const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+l.id+'/scoreboard');
-const d=await r.json(),games=d.events||[];
-let html='<div class="card"><h2>'+l.name+' ('+games.length+')</h2>';
-if(!games.length)html+='<p>No matches this week</p>';
-games.forEach(g=>{
-const c=g.competitions[0].competitors;
-const home=c.find(x=>x.homeAway=='home'),away=c.find(x=>x.homeAway=='away');
-html+='<div class="match"><div class="teams">'
-+'<div class="team"><img src="'+home.team.logo+'"><br><b>'+home.team.displayName+'</b></div>'
-+'<b>VS</b>'
-+'<div class="team"><img src="'+away.team.logo+'"><br><b>'+away.team.displayName+'</b></div></div>'
-+'<small>'+new Date(g.date).toLocaleString()+' - '+g.status.type.shortDetail+'</small>'
-+'<div class="odds"><button onclick="pick(this)">1</button><button onclick="pick(this)">X</button><button onclick="pick(this)">2</button></div></div>';
-});
-app.innerHTML=html+'</div>';
-}catch(e){app.innerHTML='<div class="card">'+l.name+' no load: '+e.message+'</div>';}
-}
-function pick(b){
-b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('active'));
-b.classList.add('active');
-}
-load(0);
-</script>
-<script>
-fetch('https://docs.google.com/spreadsheets/d/1vIj3dWBISo9OuXxHJ4F01E9qSbCBDZgG2ebntzDHs8M/gviz/tq?tqx=out:csv')
-.then(r=>r.text()).then(t=>{
-let rows=t.trim().split('\n').slice(1);
-let h='<div class="card"><h2>🎟️ Booking Codes</h2></div>';
-rows.forEach(r=>{
-let c=r.split(',').map(x=>x.replaceAll('"','').trim());
-if(c[0])h+=`<div class="card"><h3>${c[1]||'Booking Code'}</h3><p>${c[2]||''}</p><h2>${c[0]}</h2><button onclick="navigator.clipboard.writeText('${c[0]}');alert('Copied!')">Copy Code</button></div>`;
-});
-document.getElementById('codes').innerHTML=h;
-}).catch(e=>{});
-</script><button onclick="navigator.share({title:'OddsKing VIP',text:'Join OddsKing VIP 👑',url:'https://noblebattalion89-glitch.github.io/Oddskingvip/'})" style="position:fixed;bottom:90px;right:20px;background:gold;color:black;border:none;padding:14px 18px;border-radius:30px;font-weight:bold;z-index:9999">📤 Share App</button><script>
-let info=["Yesterday: ✅ Won<br>Put yesterday result here","Today Sure 2 Odds 🔥<br>Match 1: ___<br>Match 2: ___<br>Total Odds: 2.00","Correct Score 🎯<br>Match: ___<br>Score: 2-1<br>Odds: ___","Contact Admin 📞<br>Chat us on WhatsApp for VIP"];
-document.querySelectorAll('#more p').forEach((p,i)=>{p.style.background='#222';p.style.padding='15px';p.style.borderRadius='10px';p.style.cursor='pointer';let d=document.createElement('div');d.innerHTML=info[i];d.style.display='none';d.style.background='#111';d.style.color='gold';d.style.padding='15px';d.style.borderRadius='10px';d.style.marginBottom='10px';p.after(d);p.onclick=()=>{d.style.display=d.style.display=='none'?'block':'none'}});
-  </script><script>document.querySelectorAll('#more div')[1].innerHTML="Today Sure 2 Odds 🔥<br><br>1. Al-Ittihad Jeddah vs Al-Taawon<br>Home Win + Over 1.5<br>Odds: 1.66<br><br>2. Hapoel Lod vs Maccabi Ironi Amishav PT<br>Over 2 Goals<br>Odds: 1.22<br><br><b>Total Odds: 2.03</b>";</script></body>
-<script>document.querySelectorAll('#more div')[2].innerHTML="Today Sure 2 Odds 🔥<br><br>1. Al-Ittihad Jeddah vs Al-Taawon<br>Home Win + Over 1.5<br>Odds: 1.66<br><br>2. Hapoel Lod vs Maccabi Ironi Amishav PT<br>Over 2 Goals<br>Odds: 1.22<br><br><b>Total Odds: 2.03</b>";</script><script>document.querySelectorAll('#more p')[2].innerHTML="⭐ Banker of the Day";document.querySelectorAll('#more div')[3].innerHTML="⭐ Banker of the Day<br><br>Al-Ittihad Jeddah vs Al-Taawon<br>Home Win + Over 1.5<br>Odds: 1.66";</script><script>document.querySelectorAll('#more div')[4].innerHTML="Contact Admin 📞<br><br><a href='https://wa.me/231880709432' style='color:gold;font-size:18px'>👉 Chat Admin on WhatsApp</a>";</script><script>document.querySelectorAll('#more div')[1].innerHTML="Yesterday Results ✅<br><br>Aston Villa vs Liverpool<br>Pick: Over 2.5<br>Score: 2-5 ✅ Won<br><br>Manchester United vs Sunderland<br>Pick: Over 1.5<br>Score: 2-0 ✅ Won";</script></html>
+<div id="admin" class="page"><div class="card"><h2 class="gold">👑 Admin</h2>
