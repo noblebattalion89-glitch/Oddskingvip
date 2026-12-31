@@ -1,7 +1,6 @@
 const L=[["Premier League",4328],["La Liga",4335],["Champions League",4480]];
 
 function btn(p){
-let done=localStorage.getItem("okv");
 return "<button onclick=\"pick(this,'"+p+"')\" style='background:#FFD700;color:#000;border:0;border-radius:20px;padding:8px 12px;margin:4px;font-weight:bold'>"+p+"</button>";
 }
 
@@ -35,12 +34,10 @@ let box=document.getElementById("okvList");
 if(!box)return;
 box.innerHTML="<p style='text-align:center'>Loading matches...</p>";
 let codes={"Premier League":"eng.1","La Liga":"esp.1","Champions League":"uefa.champions"};
-let fmt=d=>d.toISOString().slice(0,10).replaceAll("-","");
-let now=new Date(),end=new Date(Date.now()+7*864e5);
 let html="";
 for(let [name,id] of L){
 try{
-let r=await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/"+codes[name]+"/scoreboard?dates="+fmt(now)+"-"+fmt(end));
+let r=await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/"+codes[name]+"/scoreboard");
 let d=await r.json();
 html+="<h3 style='text-align:center;color:#FFD700;margin:18px 0 8px'>"+name+"</h3>";
 let ev=(d.events||[]).slice(0,10);
