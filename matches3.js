@@ -58,7 +58,7 @@ html+="<div style='background:#111;border:1px solid #FFD700;border-radius:14px;p
 +"</div></div>";
 });
 }catch(e){
-html+="<h3 style='text-align:center;color:#FFD700'>"+name+"</h3><p style='margin:12px;text-align:center'>"+name+" no load</p>";
+html+="<h3 style='text-align:center;color:#FFD700'>"+name+"</h3><p style='margin:12px;text-align:center'>"+name+" no load: "+e.message+</p>";
 }
 }
 box.innerHTML=html;
