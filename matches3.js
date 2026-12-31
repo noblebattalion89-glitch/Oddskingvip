@@ -25,7 +25,7 @@ function result(p,hs,as){
 async function check(){
  if(!pick)return;
  try{
-  let r=await fetch("https://www.thesportsdb.com/api/v1/json/3/lookupevent.php?id="+pick.id);
+  let r=await fetch("https://www.thesportsdb.com/api/v1/json/123/lookupevent.php?id="+pick.id);
   let j=await r.json();let e=j.events&&j.events[0];
   if(e){pick.status=result(pick,e.intHomeScore,e.intAwayScore);
    if(e.intHomeScore!=null)pick.score=e.intHomeScore+" - "+e.intAwayScore;
@@ -54,7 +54,7 @@ async function load(){
  let html="";
  for(let [name,id] of L){
   try{
-   let r=await fetch("https://www.thesportsdb.com/api/v1/json/3/eventsnextleague.php?id="+id);
+   let r=await fetch("https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id="+id);
    let j=await r.json();let ev=(j.events||[]).slice(0,10);
    html+="<h3 style='margin:18px 12px 8px'>"+name+"</h3>";
    if(!ev.length)html+="<p style='margin:12px'>No upcoming match</p>";
