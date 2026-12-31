@@ -1,0 +1,5 @@
+var nav=document.querySelector("nav");
+var b=document.createElement("button");b.innerText="Matches";b.onclick=function(){showPage("matches")};nav.appendChild(b);
+var d=document.createElement("div");d.id="matches";d.className="page";d.innerHTML='<div class="card"><h2>Matches</h2><p id="matchList">Loading matches...</p></div>';document.body.insertBefore(d,nav);
+function loadLeague(id,name){return fetch("https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id="+id).then(function(r){return r.json()}).then(function(j){var h="<h3>"+name+"</h3>";if(!j.events){return h+"<p>No matches</p>"}j.events.slice(0,10).forEach(function(e){h+='<p><img src="'+e.strHomeTeamBadge+'" width="35"> '+e.strHomeTeam+' vs '+e.strAwayTeam+' <img src="'+e.strAwayTeamBadge+'" width="35"><br><span class="small">'+e.dateEvent+' '+e.strTime+'</span></p>'});return h}).catch(function(){return "<h3>"+name+"</h3><p>No matches</p>"})}
+Promise.all([loadLeague(4328,"Premier League"),loadLeague(4335,"La Liga"),loadLeague(4480,"Champions League")]).then(function(a){document.getElementById("matchList").innerHTML=a.join("")});
