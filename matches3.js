@@ -74,4 +74,4 @@ async function load(){
  }
  box.innerHTML=html;check();
 }
-check();
+load();
