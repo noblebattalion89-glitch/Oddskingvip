@@ -123,7 +123,7 @@ function pick(b){b.parentElement.querySelectorAll('button').forEach(x=>x.classLi
 showWelcome();checkVIP();load(0);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 async function loadVipCodes(){
-try{
+try{let exp=+localStorage.getItem('vipExp')||0;
 const res=await fetch('https://docs.google.com/spreadsheets/d/1vIj3dwBISo9OuXxHJ4F01E9qSbCBDZgG2ebntzDHs8M/gviz/tq?tqx=out:csv');
 const text=await res.text();
 let rows=text.trim().split('\n').slice(1);
