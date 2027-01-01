@@ -133,11 +133,11 @@ let c=r.split(',').map(x=>x.replace(/"/g,'').trim());
 if(!c[0])return;
 let type=c[0].toUpperCase();
 let result=c[4]?'<div class="muted">Result: '+c[4]+'</div>':'';
-if(type=='FREE'){free+='<h2>🎁 FREE GAME</h2><div class="team">'+(c[1]||'')+'</div><div class="pick">'+(c[2]||'')+'</div><div class="muted">'+(c[3]||'')+'</div>'+result;}
-else if(type=='VIRTUAL'){virt+='<div class="card vip"><h3>🎮 '+(c[1]||'Virtual Game')+'</h3><p>'+(c[2]||'')+'</p><p>'+(c[3]||'')+'</p>'+(result||'<div class="muted">Result: Pending</div>')+'</div>';}
-else{h+='<div class="card vip"><h3>'+(c[1]||'VIP Ticket')+'</h3><p>'+(c[2]||'')+'</p><h2>'+c[0]+'</h2><p>'+(c[3]||'')+'</p><button class="btn green" onclick="copyText(\''+c[0]+'\')">📋 Copy Code</button></div>';}
+let card=`<div class="card"><h3 style="font-size:26px">${c[2]}</h3><p style="font-size:22px">${c[3]} • ${c[4]}</p><p style="font-size:20px">${c[5]}</p><h2 style="font-size:34px">${c[1]}</h2><button style="font-size:20px;padding:14px" onclick="navigator.clipboard.writeText('${c[1]}');alert('Code Copied!')">Copy Code</button></div>`;
+else if(type=='VIRTUAL'){virt+=`<div class="card"><h3 style="font-size:26px">${c[2]}</h3><p style="font-size:22px">${c[3]} • ${c[4]}</p><p style="font-size:20px">${c[5]}</p><h2 style="font-size:34px">${c[1]}</h2><button style="font-size:20px;padding:14px" onclick="navigator.clipboard.writeText('${c[1]}');alert('Code Copied!')">Copy Code</button></div>`;}
+else{h+=`<div class="card vip"><h3 style="font-size:26px">${c[2]||'VIP Ticket'}</h3><p style="font-size:22px">${c[3]} • ${c[4]}</p><p style="font-size:20px">${c[5]}</p><h2 style="font-size:34px">${c[1]}</h2><button style="font-size:20px;padding:14px" onclick="navigator.clipboard.writeText('${c[1]}');alert('Code Copied!')">Copy Code</button></div>`;}
 });
-if(free)document.querySelector('.free').innerHTML=free;
+if(f)document.querySelector('.free').innerHTML=f;
 let exp=localStorage.getItem('vipExp');
 if(exp&&Date.now()<parseInt(exp)){document.getElementById('vipCodes').innerHTML=h+(virt?'<h2>🎮 VIRTUAL GAMES</h2>'+virt:'');}
 }catch(e){console.log(e);}
