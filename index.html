@@ -99,7 +99,7 @@ let days=+a[1],e=a[2],c=(+hash('OKVIP'+e+days).split('-')[0]).toString(36).toUpp
 if(c!==a[3])return m.innerText='❌ Invalid code';
 if(Date.now()>exp)return m.innerText='❌ Code expired';
 localStorage.setItem('vipExp',exp);m.innerText='✅ VIP activated!';checkVIP()}
-function checkVIP(){let exp=+localStorage.getItem('vipExp');
+checkVIP();function checkVIP(){let function=+localStorage.getItem('vipExp');
 if(exp&&Date.now()<exp){document.getElementById('vipStatus').innerText='VIP: Active until '+new Date(exp).toLocaleDateString()+' ✅';
 document.getElementById('vipTicket').innerHTML='<p class="green">✅ VIP open. Go Codes page see today VIP ticket.</p>';
 loadVipCodes()}}
