@@ -122,4 +122,24 @@ app.innerHTML=html+'</div>'}catch(e){app.innerHTML='<div class="card">'+l.name+'
 function pick(b){b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active')}
 showWelcome();checkVIP();load(0);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-</script></body></html>
+async function loadVipCodes(){
+try{
+const res=await fetch('https://docs.google.com/spreadsheets/d/1vIj3dwBISo9OuXxHJ4F01E9qSbCBDZgG2ebntzDHs8M/gviz/tq?tqx=out:csv');
+const text=await res.text();
+let rows=text.trim().split('\n').slice(1);
+let h='',free='',virt='';
+rows.forEach(r=>{
+let c=r.split(',').map(x=>x.replace(/"/g,'').trim());
+if(!c[0])return;
+let type=c[0].toUpperCase();
+let result=c[4]?'<div class="muted">Result: '+c[4]+'</div>':'';
+if(type=='FREE'){free+='<h2>🎁 FREE GAME</h2><div class="team">'+(c[1]||'')+'</div><div class="pick">'+(c[2]||'')+'</div><div class="muted">'+(c[3]||'')+'</div>'+result;}
+else if(type=='VIRTUAL'){virt+='<div class="card vip"><h3>🎮 '+(c[1]||'Virtual Game')+'</h3><p>'+(c[2]||'')+'</p><p>'+(c[3]||'')+'</p>'+(result||'<div class="muted">Result: Pending</div>')+'</div>';}
+else{h+='<div class="card vip"><h3>'+(c[1]||'VIP Ticket')+'</h3><p>'+(c[2]||'')+'</p><h2>'+c[0]+'</h2><p>'+(c[3]||'')+'</p><button class="btn green" onclick="copyText(\''+c[0]+'\')">📋 Copy Code</button></div>';}
+});
+if(free)document.querySelector('.free').innerHTML=free;
+let exp=localStorage.getItem('vipExp');
+if(exp&&Date.now()<parseInt(exp)){document.getElementById('vipCodes').innerHTML=h+(virt?'<h2>🎮 VIRTUAL GAMES</h2>'+virt:'');}
+}catch(e){console.log(e);}
+}
+loadVipCodes();</script></body></html>
