@@ -134,8 +134,8 @@ if(!c[0])return;
 let type=c[0].toUpperCase();
 let result=c[4]?'<div class="muted">Result: '+c[4]+'</div>':'';
 let card=`<div class="card"><h3 style="font-size:26px">${c[2]}</h3><p style="font-size:22px">${c[3]} • ${c[4]}</p><p style="font-size:20px">${c[5]}</p><h2 style="font-size:34px">${c[1]}</h2><button style="font-size:20px;padding:14px" onclick="navigator.clipboard.writeText('${c[1]}');alert('Code Copied!')">Copy Code</button></div>`;
-if(type=='FREE'){free+=card;} }else if(type=='VIRTUAL'){virt+=`<div class="card"><h3 style="font-size:26px">${c[2]}</h3><p style="font-size:22px">${c[3]} • ${c[4]}</p><p style="font-size:20px">${c[5]}</p><h2 style="font-size:34px">${c[1]}</h2><button style="font-size:20px;padding:14px" onclick="navigator.clipboard.writeText('${c[1]}');alert('Code Copied!')">Copy Code</button></div>`;}
-else{h+=`<div class="card vip"><h3 style="font-size:26px">${c[2]||'VIP Ticket'}</h3><p style="font-size:22px">${c[3]} • ${c[4]}</p><p style="font-size:20px">${c[5]}</p><h2 style="font-size:34px">${c[1]}</h2><button style="font-size:20px;padding:14px" onclick="navigator.clipboard.writeText('${c[1]}');alert('Code Copied!')">Copy Code</button></div>`;}
+if(type=='FREE'){free+=card;}else if(type=='VIRTUAL'){virt+=card;}
+
 });
 if(free)document.querySelector('.free').innerHTML=free;
 if(virt)document.querySelector('.free').innerHTML+=virt;let exp=localStorage.getItem('vipExp');
