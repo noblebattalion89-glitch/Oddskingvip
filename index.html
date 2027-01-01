@@ -137,9 +137,7 @@ let card=`<div class="card"><h3 style="font-size:26px">${c[2]}</h3><p style="fon
 if(type=='FREE'){free+=card;}else if(type=='VIRTUAL'){virt+=card;}
 
 });
-if(free)document.querySelector('.free').innerHTML=free;
-if(virt)document.querySelector('.free').innerHTML+=virt;let exp=localStorage.getItem('vipExp');
-if(exp&&Date.now()<parseInt(exp)){document.getElementById('vipCodes').innerHTML=h+(virt?'<h2>🎮 VIRTUAL GAMES</h2>'+virt:'');}
+document.getElementById('vipCodes').innerHTML=free+virt+(exp>new Date().getTime()?h:'<div class="card"><h2>🔒 VIP Codes Locked</h2></div>');
 }catch(e){console.log(e);}
 }
 loadVipCodes();</script></body></html>
