@@ -32,7 +32,47 @@ input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #345;ba
 <p>Live API never connect yet. Admin fit update scores for Admin page.</p></div>
 <div class="card"><h3 class="gold">🤖 Auto Prediction Probability</h3>
 <input id="predMatch" placeholder="Match e.g. Arsenal vs Chelsea">
-<select id="market"><option>Home Win</option><option>Draw</option><option>Away Win</option><option>Over 2.5</option><option>Under 2.5</option><option>Both Teams Score</option><option>Correct Score</option></select>
+<<select id="market">
+<option>Home Win (1)</option><option>Draw (X)</option><option>Away Win (2)</option>
+<option>Double Chance 1X</option><option>Double Chance X2</option><option>Double Chance 12</option>
+<option>Draw No Bet Home</option><option>Draw No Bet Away</option>
+<option>Both Teams Score Yes</option><option>Both Teams Score No</option>
+<option>Over 0.5 Goals</option><option>Under 0.5 Goals</option>
+<option>Over 1.5 Goals</option><option>Under 1.5 Goals</option>
+<option>Over 2.5 Goals</option><option>Under 2.5 Goals</option>
+<option>Over 3.5 Goals</option><option>Under 3.5 Goals</option>
+<option>Over 4.5 Goals</option><option>Under 4.5 Goals</option>
+<option>Over 5.5 Goals</option><option>Under 5.5 Goals</option>
+<option>Home Over 0.5</option><option>Home Over 1.5</option><option>Home Over 2.5</option>
+<option>Away Over 0.5</option><option>Away Over 1.5</option><option>Away Over 2.5</option>
+<option>Half Time Home Win</option><option>Half Time Draw</option><option>Half Time Away Win</option>
+<option>Half Time Over 0.5</option><option>Half Time Over 1.5</option><option>Half Time Under 1.5</option>
+<option>HT/FT Home/Home</option><option>HT/FT Draw/Home</option><option>HT/FT Away/Away</option>
+<option>HT/FT Draw/Away</option><option>HT/FT Home/Draw</option><option>HT/FT Away/Draw</option>
+<option>Correct Score</option><option>Half Time Correct Score</option>
+<option>Home Win To Nil</option><option>Away Win To Nil</option>
+<option>Home Clean Sheet</option><option>Away Clean Sheet</option>
+<option>Home Score Both Halves</option><option>Away Score Both Halves</option>
+<option>Goal In Both Halves Yes</option><option>Goal In Both Halves No</option>
+<option>First Team To Score Home</option><option>First Team To Score Away</option><option>No Goal</option>
+<option>Last Team To Score Home</option><option>Last Team To Score Away</option>
+<option>Handicap Home -1</option><option>Handicap Away -1</option>
+<option>Handicap Home +1</option><option>Handicap Away +1</option>
+<option>Asian Handicap Home</option><option>Asian Handicap Away</option>
+<option>Corners Over 8.5</option><option>Corners Under 8.5</option>
+<option>Corners Over 9.5</option><option>Corners Under 9.5</option>
+<option>Corners Over 10.5</option><option>Corners Under 10.5</option>
+<option>Cards Over 3.5</option><option>Cards Under 3.5</option>
+<option>Cards Over 4.5</option><option>Cards Under 4.5</option>
+<option>Penalty Yes</option><option>Penalty No</option>
+<option>Red Card Yes</option><option>Red Card No</option>
+<option>Odd Goals</option><option>Even Goals</option>
+<option>Multigoals 1-3</option><option>Multigoals 2-4</option><option>Multigoals 2-5</option>
+<option>Anytime Goalscorer</option><option>First Goalscorer</option><option>Last Goalscorer</option>
+<option>Home Win & Over 2.5</option><option>Away Win & Over 2.5</option>
+<option>Home Win & BTTS</option><option>Away Win & BTTS</option>
+<option>Draw & BTTS</option><option>Over 2.5 & BTTS</option><option>Under 2.5 & BTTS No</option>
+</select> id="market"><option>Home Win</option><option>Draw</option><option>Away Win</option><option>Over 2.5</option><option>Under 2.5</option><option>Both Teams Score</option><option>Correct Score</option></select>
 <input id="predOdd" type="number" step="0.01" placeholder="Odd e.g. 1.85">
 <button onclick="predict()">Predict Probability</button><p id="predOut"></p></div>
 <div class="card"><h3 class="gold">Place Bet Direct</h3><div class="grid">
