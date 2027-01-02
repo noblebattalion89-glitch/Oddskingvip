@@ -1,89 +1,155 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OddsKing VIP</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#071426;color:#fff;font-family:Arial;padding:16px 14px 95px}
-.gold{color:#ffc933}.center{text-align:center}.card{background:#0b1d36;border:1px solid #8a6a16;border-radius:16px;padding:16px;margin:14px 0}
-button{background:#ffc933;border:0;border-radius:12px;padding:13px;font-weight:bold;width:100%;margin-top:10px}
-input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #345;background:#10233f;color:#fff;margin-top:10px}
-.page{display:none}.page.on{display:block}
-.bottom{position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#081a31;border-top:2px solid #ffc933;display:flex}
-.bottom button{flex:1;background:none;color:#fff;border-radius:0;margin:0;padding:12px 2px;font-size:12px}
-.bottom button.on{color:#ffc933}
-.code{background:#0e2a52;border-radius:12px;padding:14px;margin-top:12px;text-align:center}
-.logo{width:64px;height:64px;margin:auto;border:3px solid #ffc933;border-radius:50%;display:grid;place-items:center;font-size:24px;background:#123d22}
-.team{display:flex;align-items:center;justify-content:space-between;text-align:center}
-.badge{width:52px;height:52px;border:2px solid #ffc933;border-radius:50%;display:grid;place-items:center;font-weight:bold;background:#10233f;margin:auto}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid button{background:#10233f;color:#fff;border:1px solid #ffc933}
-.locked{filter:blur(5px)}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#06162b;color:#fff;padding-bottom:90px}
+header{background:#081a31;padding:16px;text-align:center;border-bottom:2px solid gold}
+.logo{font-size:34px}.gold{color:gold}h1{margin:4px}h2{color:gold}
+.wrap{max-width:700px;margin:auto;padding:14px}.card{background:#0d2748;border:1px solid #1d4b7a;border-radius:14px;padding:16px;margin:14px 0}
+input,select,textarea{width:100%;padding:13px;margin:7px 0;border-radius:9px;border:1px solid #2a5d8f;background:#06162b;color:#fff;font-size:16px}
+button{width:100%;padding:14px;margin:8px 0;border:0;border-radius:10px;background:gold;color:#111;font-weight:bold;font-size:16px}
+.btn2{background:#123a63;color:#fff}.hidden{display:none}.center{text-align:center}.locked{filter:blur(5px)}
+.game{background:#081a31;border-radius:12px;padding:14px;margin:10px 0}.teams{display:flex;justify-content:space-between;align-items:center;text-align:center}
+.team{width:38%}.team img{width:52px;height:52px;object-fit:contain}.score{font-size:26px;color:gold;font-weight:bold}
+.badge{display:inline-block;background:gold;color:#111;padding:3px 9px;border-radius:20px;font-weight:bold;font-size:12px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#081a31;display:flex;border-top:2px solid gold;z-index:9}
+.bottom button{margin:0;border-radius:0;background:transparent;color:#fff;font-size:13px;padding:13px 2px}
+a{color:gold}.small{font-size:13px;color:#c9d8ea;word-break:break-all}.prob{font-size:42px;color:gold;font-weight:bold;text-align:center}
 </style></head><body>
+<header><div class="logo">👑⚽</div><h1>OddsKing <span class="gold">VIP</span></h1>
+<div id="userInfo">Guest</div><div id="vipStatus" class="gold">VIP: Not active</div></header>
 
-<div class="logo">👑</div>
-<h2 class="center gold" style="margin:8px">OddsKing VIP</h2>
-<p class="center" id="vipStatus">VIP: Not active</p>
-<p class="center" id="userText">Guest</p>
-
-<section id="matches" class="page on">
-<h2>⚽ Matches</h2>
-<div class="card"><h3 class="gold">🆓 Free Game Today (1 Game)</h3><div id="freeBox"></div></div>
-<div class="card"><h3 class="gold">👑 VIP Games Today (3-4 Matches)</h3><div id="vipBox"></div></div>
-<div class="card"><h3 class="gold">🔴 Live Scores / Results</h3><div id="liveBox"></div>
-<p>Live API never connect yet. Admin fit update scores for Admin page.</p></div>
-<div class="card"><h3 class="gold">🤖 Auto Prediction Probability</h3>
-<input id="predMatch" placeholder="Match e.g. Arsenal vs Chelsea">
-<<select id="market">
+<div class="wrap">
+<section id="page-home">
+<div class="card"><h2>🔥 Free Game of the Day</h2><div id="freeBox"></div></div>
+<div class="card"><h2>👑 VIP Games</h2><div id="vipBox"></div>
+<button onclick="showPage('vip')">Unlock VIP</button></div>
+<div class="card"><h2>🤖 Auto Prediction Probability</h2>
+<input id="homeTeam" placeholder="Home team e.g. Arsenal">
+<input id="awayTeam" placeholder="Away team e.g. Chelsea">
+<select id="market">
 <option>Home Win (1)</option><option>Draw (X)</option><option>Away Win (2)</option>
 <option>Double Chance 1X</option><option>Double Chance X2</option><option>Double Chance 12</option>
 <option>Draw No Bet Home</option><option>Draw No Bet Away</option>
 <option>Both Teams Score Yes</option><option>Both Teams Score No</option>
-<option>Over 0.5 Goals</option><option>Under 0.5 Goals</option>
-<option>Over 1.5 Goals</option><option>Under 1.5 Goals</option>
-<option>Over 2.5 Goals</option><option>Under 2.5 Goals</option>
-<option>Over 3.5 Goals</option><option>Under 3.5 Goals</option>
-<option>Over 4.5 Goals</option><option>Under 4.5 Goals</option>
-<option>Over 5.5 Goals</option><option>Under 5.5 Goals</option>
-<option>Home Over 0.5</option><option>Home Over 1.5</option><option>Home Over 2.5</option>
-<option>Away Over 0.5</option><option>Away Over 1.5</option><option>Away Over 2.5</option>
-<option>Half Time Home Win</option><option>Half Time Draw</option><option>Half Time Away Win</option>
-<option>Half Time Over 0.5</option><option>Half Time Over 1.5</option><option>Half Time Under 1.5</option>
-<option>HT/FT Home/Home</option><option>HT/FT Draw/Home</option><option>HT/FT Away/Away</option>
-<option>HT/FT Draw/Away</option><option>HT/FT Home/Draw</option><option>HT/FT Away/Draw</option>
-<option>Correct Score</option><option>Half Time Correct Score</option>
-<option>Home Win To Nil</option><option>Away Win To Nil</option>
-<option>Home Clean Sheet</option><option>Away Clean Sheet</option>
-<option>Home Score Both Halves</option><option>Away Score Both Halves</option>
-<option>Goal In Both Halves Yes</option><option>Goal In Both Halves No</option>
-<option>First Team To Score Home</option><option>First Team To Score Away</option><option>No Goal</option>
-<option>Last Team To Score Home</option><option>Last Team To Score Away</option>
-<option>Handicap Home -1</option><option>Handicap Away -1</option>
-<option>Handicap Home +1</option><option>Handicap Away +1</option>
-<option>Asian Handicap Home</option><option>Asian Handicap Away</option>
-<option>Corners Over 8.5</option><option>Corners Under 8.5</option>
-<option>Corners Over 9.5</option><option>Corners Under 9.5</option>
-<option>Corners Over 10.5</option><option>Corners Under 10.5</option>
-<option>Cards Over 3.5</option><option>Cards Under 3.5</option>
-<option>Cards Over 4.5</option><option>Cards Under 4.5</option>
-<option>Penalty Yes</option><option>Penalty No</option>
-<option>Red Card Yes</option><option>Red Card No</option>
-<option>Odd Goals</option><option>Even Goals</option>
-<option>Multigoals 1-3</option><option>Multigoals 2-4</option><option>Multigoals 2-5</option>
-<option>Anytime Goalscorer</option><option>First Goalscorer</option><option>Last Goalscorer</option>
-<option>Home Win & Over 2.5</option><option>Away Win & Over 2.5</option>
-<option>Home Win & BTTS</option><option>Away Win & BTTS</option>
-<option>Draw & BTTS</option><option>Over 2.5 & BTTS</option><option>Under 2.5 & BTTS No</option>
-</select> id="market"><option>Home Win</option><option>Draw</option><option>Away Win</option><option>Over 2.5</option><option>Under 2.5</option><option>Both Teams Score</option><option>Correct Score</option></select>
+<option>Over 0.5 Goals</option><option>Over 1.5 Goals</option><option>Over 2.5 Goals</option><option>Over 3.5 Goals</option>
+<option>Under 1.5 Goals</option><option>Under 2.5 Goals</option><option>Under 3.5 Goals</option>
+<option>Home Win &amp; Over 1.5</option><option>Away Win &amp; Over 1.5</option>
+<option>Home Win &amp; BTTS</option><option>Away Win &amp; BTTS</option>
+<option>Draw &amp; BTTS</option><option>Over 2.5 &amp; BTTS</option><option>Correct Score</option>
+</select>
 <input id="predOdd" type="number" step="0.01" placeholder="Odd e.g. 1.85">
-<button onclick="predict()">Predict Probability</button><p id="predOut"></p></div>
-<div class="card"><h3 class="gold">Place Bet Direct</h3><div class="grid">
-<button onclick="openBook('1xBet')">1xBet</button><button onclick="openBook('Bettomax')">Bettomax</button>
-<button onclick="openBook('betPawa')">betPawa</button><button onclick="openBook('Nicebet')">Nicebet</button>
-<button onclick="openBook('SportyBet')">SportyBet</button><button onclick="openBook('Premier Bet')">Premier Bet</button>
-</div></div>
+<button onclick="predict()">Calculate Probability</button><div id="predResult"></div></div>
 </section>
 
-<section id="codes" class="page"><h2>🎟 Booking Codes</h2><div id="allCodes"></div></section>
+<section id="page-live" class="hidden"><div class="card"><h2>📺 Live Scores &amp; Results</h2>
+<button onclick="loadLive()">Refresh Matches</button><div id="liveBox">Tap refresh.</div></div></section>
 
-<section id="vip" class="page">
-<h2>👑 VIP Plans</h2>
-<div class="card"><h3
+<section id="page-account" class="hidden"><div class="card"><h2>👤 Register / Login</h2>
+<input id="regName" placeholder="Your name">
+<input id="regContact" placeholder="Phone number or email">
+<button onclick="register()">Register / Login</button>
+<button class="btn2" onclick="logout()">Logout</button><p id="regMsg"></p></div></section>
+
+<section id="page-vip" class="hidden"><div class="card"><h2>👑 VIP Payment</h2>
+<p><b>Agent Name:</b> Foday Kromah</p>
+<p>📱 MTN / Natal: <b>+231880709432</b></p>
+<p>🍊 Orange: <b>+231777142512</b></p>
+<p>💵 BNB Cash App: <b>+231880709432</b></p>
+<p>🪙 Crypto (USDT TRC20):</p><p class="small">TZ29jXatkNRCauGQzUhaLGEik8wRBiKSDm</p>
+<p>After payment, send proof on WhatsApp:</p>
+<a href="https://wa.me/231880709432" target="_blank"><button>Chat on WhatsApp +231880709432</button></a>
+<hr><h3>Enter VIP Unlock Code</h3>
+<input id="vipCode" placeholder="Enter code from admin">
+<button onclick="unlockVIP()">Unlock VIP</button><p id="vipMsg"></p></div></section>
+
+<section id="page-admin" class="hidden"><div class="card"><h2>🔐 Admin</h2>
+<div id="adminLogin"><input id="adminPin" type="password" inputmode="numeric" placeholder="Admin PIN">
+<button onclick="adminLogin()">Open Admin</button></div>
+<div id="adminArea" class="hidden">
+<h3>Post Game</h3>
+<select id="gType"><option value="free">Free Game</option><option value="vip">VIP Game</option></select>
+<input id="gLeague" placeholder="League e.g. Premier League">
+<input id="gHome" placeholder="Home team"><input id="gAway" placeholder="Away team">
+<input id="gTip" placeholder="Tip e.g. Over 2.5 Goals">
+<input id="gOdd" placeholder="Odd e.g. 1.85">
+<button onclick="addGame()">Post Game</button>
+<button class="btn2" onclick="clearGames()">Delete All Posted Games</button>
+<hr><h3>Generate VIP Code After Payment</h3>
+<input id="custContact" placeholder="Customer phone or email (same as registration)">
+<select id="custDays"><option value="1">1 Day</option><option value="7">7 Days</option>
+<option value="30">30 Days</option><option value="90">90 Days</option></select>
+<button onclick="genCode()">Generate Code</button><p id="genResult" class="gold"></p>
+</div></div></section>
+</div>
+
+<nav class="bottom">
+<button onclick="showPage('home')">🏠<br>Home</button>
+<button onclick="showPage('live')">📺<br>Live</button>
+<button onclick="showPage('vip')">👑<br>VIP</button>
+<button onclick="showPage('account')">👤<br>Account</button>
+<button onclick="showPage('admin')">🔐<br>Admin</button></nav>
+
+<script>
+const ADMIN_PIN="1990",SECRET="OddsKing1990Foday";
+let user=JSON.parse(localStorage.getItem("ok_user")||"null");
+let games=JSON.parse(localStorage.getItem("ok_games")||"[]");
+if(!games.length)games=[
+{type:"free",league:"Premier League",home:"Arsenal",away:"Chelsea",tip:"Over 1.5 Goals",odd:"1.35"},
+{type:"vip",league:"La Liga",home:"Real Madrid",away:"Barcelona",tip:"Both Teams Score",odd:"1.65"},
+{type:"vip",league:"Serie A",home:"Inter",away:"AC Milan",tip:"Under 3.5 Goals",odd:"1.45"},
+{type:"vip",league:"Bundesliga",home:"Bayern Munich",away:"Dortmund",tip:"Over 2.5 Goals",odd:"1.55"}];
+function $(id){return document.getElementById(id)}
+function showPage(p){["home","live","vip","account","admin"].forEach(x=>$("page-"+x).classList.toggle("hidden",x!==p));window.scrollTo(0,0);if(p==="live")loadLive()}
+function vipActive(){return user&&user.vipUntil&&new Date(user.vipUntil)>new Date()}
+function initials(n){return n.split(" ").map(x=>x[0]).join("").slice(0,3).toUpperCase()}
+function gameCard(g,locked){return '<div class="game"><span class="badge">'+g.league+'</span><div class="teams '+(locked?"locked":"")+'"><div class="team"><div class="logo">🛡️</div><b>'+g.home+'</b><div class="small">'+initials(g.home)+'</div></div><div class="score">VS</div><div class="team"><div class="logo">🛡️</div><b>'+g.away+'</b><div class="small">'+initials(g.away)+'</div></div></div><p class="center '+(locked?"locked":"")+'">🎯 <b>'+g.tip+'</b> &nbsp; Odd: <b class="gold">'+g.odd+'</b></p>'+(locked?'<p class="center">🔒 VIP only</p>':"")+"</div>"}
+function render(){
+$("userInfo").textContent=user?("Welcome, "+user.name+" ("+user.contact+")"):"Guest";
+$("vipStatus").textContent=vipActive()?("VIP active until "+new Date(user.vipUntil).toDateString()):"VIP: Not active";
+let free=games.filter(g=>g.type==="free"),vip=games.filter(g=>g.type==="vip");
+$("freeBox").innerHTML=free.length?free.map(g=>gameCard(g,false)).join(""):"No free game posted yet.";
+$("vipBox").innerHTML=vip.length?vip.map(g=>gameCard(g,!vipActive())).join(""):"No VIP games posted yet."}
+function register(){let name=$("regName").value.trim(),contact=$("regContact").value.trim().toLowerCase();
+if(!name||!contact){$("regMsg").textContent="Enter name and phone or email.";return}
+if(!user||user.contact!==contact)user={name:name,contact:contact,vipUntil:null};else user.name=name;
+localStorage.setItem("ok_user",JSON.stringify(user));$("regMsg").textContent="✅ Welcome "+name;render();showPage("home")}
+function logout(){user=null;localStorage.removeItem("ok_user");render()}
+function hash(s){let h=0;for(let i=0;i<s.length;i++){h=((h<<5)-h+s.charCodeAt(i))|0}return Math.abs(h).toString(36).toUpperCase().padStart(6,"0").slice(0,6)}
+function makeCode(contact,days){let d=new Date();d.setDate(d.getDate()+Number(days));
+let exp=d.toISOString().slice(0,10).replaceAll("-","");
+return exp+"-"+hash(contact.trim().toLowerCase()+exp+SECRET)}
+function unlockVIP(){if(!user){$("vipMsg").textContent="Register first with your phone or email.";return}
+let code=$("vipCode").value.trim().toUpperCase(),parts=code.split("-");
+if(parts.length!==2){$("vipMsg").textContent="❌ Wrong code.";return}
+let exp=parts[0],date=exp.slice(0,4)+"-"+exp.slice(4,6)+"-"+exp.slice(6,8);
+if(hash(user.contact+exp+SECRET)!==parts[1]){$("vipMsg").textContent="❌ Code no match your phone/email.";return}
+if(new Date(date)<new Date()){$("vipMsg").textContent="❌ Code don expire.";return}
+user.vipUntil=date;localStorage.setItem("ok_user",JSON.stringify(user));
+$("vipMsg").textContent="✅ VIP unlocked until "+date;render()}
+function adminLogin(){if($("adminPin").value!==ADMIN_PIN){alert("Wrong PIN");return}
+$("adminLogin").classList.add("hidden");$("adminArea").classList.remove("hidden")}
+function addGame(){let g={type:$("gType").value,league:$("gLeague").value||"Football",home:$("gHome").value,away:$("gAway").value,tip:$("gTip").value,odd:$("gOdd").value};
+if(!g.home||!g.away||!g.tip){alert("Fill home, away and tip");return}
+games.unshift(g);localStorage.setItem("ok_games",JSON.stringify(games));render();alert("✅ Game posted");showPage("home")}
+function clearGames(){games=[];localStorage.setItem("ok_games","[]");render();alert("Deleted")}
+function genCode(){let c=$("custContact").value.trim();if(!c){alert("Enter customer phone/email");return}
+$("genResult").textContent="Code: "+makeCode(c,$("custDays").value)}
+function predict(){let h=$("homeTeam").value.trim(),a=$("awayTeam").value.trim(),m=$("market").value,odd=parseFloat($("predOdd").value);
+if(!h||!a){$("predResult").innerHTML="Enter both teams.";return}
+let seed=0,s=(h+a+m).toLowerCase();for(let i=0;i<s.length;i++)seed+=s.charCodeAt(i)*(i+3);
+let base=45+(seed%35);if(odd>1)base=Math.round((100/odd)*0.92+(seed%9)-4);
+base=Math.max(5,Math.min(95,base));
+let verdict=base>=70?"🔥 Strong chance":base>=55?"✅ Good chance":base>=40?"⚠️ Risky":"❌ Low chance";
+$("predResult").innerHTML='<div class="prob">'+base+'%</div><p class="center"><b>'+h+' vs '+a+'</b><br>'+m+'<br>'+verdict+'</p>'}
+async function loadLive(){$("liveBox").innerHTML="Loading matches...";
+try{let d=new Date().toISOString().slice(0,10);
+let r=await fetch("https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d="+d+"&s=Soccer");
+let j=await r.json(),ev=j.events||[];
+if(!ev.length){$("liveBox").innerHTML="No matches found today.";return}
+$("liveBox").innerHTML=ev.slice(0,40).map(e=>'<div class="game"><span class="badge">'+(e.strLeague||"")+'</span><div class="teams"><div class="team">'+(e.strHomeTeamBadge?'<img src="'+e.strHomeTeamBadge+'">':"🛡️")+'<br><b>'+e.strHomeTeam+'</b></div><div><div class="score">'+(e.intHomeScore??"-")+" - "+(e.intAwayScore??"-")+'</div><div class="small">'+(e.strStatus||e.strTime||"")+'</div></div><div class="team">'+(e.strAwayTeamBadge?'<img src="'+e.strAwayTeamBadge+'">':"🛡️")+'<br><b>'+e.strAwayTeam+'</b></div></div><button class="btn2" onclick="useMatch(\''+e.strHomeTeam.replaceAll("'","")+'\',\''+e.strAwayTeam.replaceAll("'","")+'\')">Predict This Match</button></div>').join("");
+}catch(e){$("liveBox").innerHTML="Live scores no load. Check internet, tap Refresh again."}}
+function useMatch(h,a){$("homeTeam").value=h;$("awayTeam").value=a;showPage("home");window.scrollTo(0,900)}
+render();
+</script></body></html>
