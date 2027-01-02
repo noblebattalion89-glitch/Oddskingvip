@@ -190,4 +190,14 @@ navigator.share?navigator.share({text:t}):window.open("https://wa.me/?text="+enc
 document.body.appendChild(b)},500);
 </script><script>
 setInterval(()=>{let b=document.getElementById("okShare");if(b)b.style.width="auto"},500);
+</script><script>
+setInterval(()=>{if(document.getElementById("okCopy"))return;
+let p=document.getElementById("okPrices");if(!p)return;
+let d=document.createElement("div");d.id="okCopy";
+let items=[["Copy Agent Name","Foday Kromah"],["Copy MTN / Natal","+231880709432"],["Copy Orange","+231777142512"],["Copy BNB Cash App","+231880709432"],["Copy USDT TRC20","TZ29jXatkNRCauGQzUhaLGEik8wRBiKSDm"]];
+items.forEach(x=>{let b=document.createElement("button");b.textContent="📋 "+x[0];
+b.style.cssText="width:auto;display:block;margin:8px 0;padding:10px 14px;border-radius:20px;border:0;background:#f5c518;color:#000;font-weight:bold";
+b.onclick=()=>{navigator.clipboard.writeText(x[1]);b.textContent="✅ Copied!"};
+d.appendChild(b)});
+p.after(d)},500);
 </script></body></html>
