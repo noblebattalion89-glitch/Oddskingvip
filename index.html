@@ -9,13 +9,15 @@ header{background:#081a31;padding:16px;text-align:center;border-bottom:2px solid
 .wrap{max-width:700px;margin:auto;padding:14px}.card{background:#0d2748;border:1px solid #1d4b7a;border-radius:14px;padding:16px;margin:14px 0}
 input,select,textarea{width:100%;padding:13px;margin:7px 0;border-radius:9px;border:1px solid #2a5d8f;background:#06162b;color:#fff;font-size:16px}
 button{width:100%;padding:14px;margin:8px 0;border:0;border-radius:10px;background:gold;color:#111;font-weight:bold;font-size:16px}
-.btn2{background:#123a63;color:#fff}.hidden{display:none}.center{text-align:center}.locked{filter:blur(5px)}
+.btn2{background:#123a63;color:#fff}.hidden{display:none!important}.center{text-align:center}.locked{filter:blur(5px)}
 .game{background:#081a31;border-radius:12px;padding:14px;margin:10px 0}.teams{display:flex;justify-content:space-between;align-items:center;text-align:center}
 .team{width:38%}.team img{width:52px;height:52px;object-fit:contain}.score{font-size:26px;color:gold;font-weight:bold}
 .badge{display:inline-block;background:gold;color:#111;padding:3px 9px;border-radius:20px;font-weight:bold;font-size:12px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#081a31;display:flex;border-top:2px solid gold;z-index:9}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#081a31;display:flex;border-top:2px solid gold;z-index:99}
 .bottom button{margin:0;border-radius:0;background:transparent;color:#fff;font-size:13px;padding:13px 2px}
 a{color:gold}.small{font-size:13px;color:#c9d8ea;word-break:break-all}.prob{font-size:42px;color:gold;font-weight:bold;text-align:center}
+#okShare{position:fixed;right:14px;bottom:86px;z-index:98;background:#25D366;color:#fff;width:auto;padding:12px 16px;border-radius:30px}
+.copyBtn{width:auto;display:block;padding:10px 14px;border-radius:20px}
 </style></head><body>
 <header><div class="logo">👑⚽</div><h1>OddsKing <span class="gold">VIP</span></h1>
 <div id="userInfo">Guest</div><div id="vipStatus" class="gold">VIP: Not active</div></header>
@@ -49,158 +51,4 @@ a{color:gold}.small{font-size:13px;color:#c9d8ea;word-break:break-all}.prob{font
 <section id="page-account" class="hidden"><div class="card"><h2>👤 Register / Login</h2>
 <input id="regName" placeholder="Your name">
 <input id="regContact" placeholder="Phone number or email">
-<button onclick="register()">Register / Login</button>
-<button class="btn2" onclick="logout()">Logout</button><p id="regMsg"></p></div></section>
-
-<section id="page-vip" class="hidden"><div class="card"><h2>👑 VIP Payment</h2>
-<p><b>Agent Name:</b> Foday Kromah</p>
-<p>📱 MTN / Natal: <b>+231880709432</b></p>
-<p>🍊 Orange: <b>+231777142512</b></p>
-<p>💵 BNB Cash App: <b>+231880709432</b></p>
-<p>🪙 Crypto (USDT TRC20):</p><p class="small">TZ29jXatkNRCauGQzUhaLGEik8wRBiKSDm</p>
-<p>After payment, send proof on WhatsApp:</p>
-<a href="https://wa.me/231880709432" target="_blank"><button>Chat on WhatsApp +231880709432</button></a>
-<hr><h3>Enter VIP Unlock Code</h3>
-<input id="vipCode" placeholder="Enter code from admin">
-<button onclick="unlockVIP()">Unlock VIP</button><p id="vipMsg"></p></div></section>
-
-<section id="page-admin" class="hidden"><div class="card"><h2>🔐 Admin</h2>
-<div id="adminLogin"><input id="adminPin" type="password" inputmode="numeric" placeholder="Admin PIN">
-<button onclick="adminLogin()">Open Admin</button></div>
-<div id="adminArea" class="hidden">
-<h3>Post Game</h3>
-<select id="gType"><option value="free">Free Game</option><option value="vip">VIP Game</option></select>
-<input id="gLeague" placeholder="League e.g. Premier League">
-<input id="gHome" placeholder="Home team"><input id="gAway" placeholder="Away team">
-<input id="gTip" placeholder="Tip e.g. Over 2.5 Goals">
-<input id="gOdd" placeholder="Odd e.g. 1.85">
-<button onclick="addGame()">Post Game</button>
-<button class="btn2" onclick="clearGames()">Delete All Posted Games</button>
-<hr><h3>Generate VIP Code After Payment</h3>
-<input id="custContact" placeholder="Customer phone or email (same as registration)">
-<select id="custDays"><option value="1">1 Day</option><option value="7">7 Days</option>
-<option value="30">30 Days</option><option value="90">90 Days</option></select>
-<button onclick="genCode()">Generate Code</button><p id="genResult" class="gold"></p>
-</div></div></section>
-</div>
-
-<nav class="bottom">
-<button onclick="showPage('home')">🏠<br>Home</button>
-<button onclick="showPage('live')">📺<br>Live</button>
-<button onclick="showPage('vip')">👑<br>VIP</button>
-<button onclick="showPage('account')">👤<br>Account</button>
-<button onclick="showPage('admin')">🔐<br>Admin</button></nav>
-
-<script>
-const ADMIN_PIN="1990",SECRET="OddsKing1990Foday";
-let user=JSON.parse(localStorage.getItem("ok_user")||"null");
-let games=JSON.parse(localStorage.getItem("ok_games")||"[]");
-if(!games.length)games=[
-{type:"free",league:"Premier League",home:"Arsenal",away:"Chelsea",tip:"Over 1.5 Goals",odd:"1.35"},
-{type:"vip",league:"La Liga",home:"Real Madrid",away:"Barcelona",tip:"Both Teams Score",odd:"1.65"},
-{type:"vip",league:"Serie A",home:"Inter",away:"AC Milan",tip:"Under 3.5 Goals",odd:"1.45"},
-{type:"vip",league:"Bundesliga",home:"Bayern Munich",away:"Dortmund",tip:"Over 2.5 Goals",odd:"1.55"}];
-function $(id){return document.getElementById(id)}
-function showPage(p){["home","live","vip","account","admin"].forEach(x=>$("page-"+x).classList.toggle("hidden",x!==p));window.scrollTo(0,0);if(p==="live")loadLive()}
-function vipActive(){return sessionStorage.getItem("ok_admin")==="1"|| user&&user.vipUntil&&new Date(user.vipUntil)>new Date()}
-function initials(n){return n.split(" ").map(x=>x[0]).join("").slice(0,3).toUpperCase()}
-function gameCard(g,locked){return '<div class="game"><span class="badge">'+g.league+'</span><div class="teams '+(locked?"locked":"")+'"><div class="team"><div class="logo">🛡️</div><b>'+g.home+'</b><div class="small">'+initials(g.home)+'</div></div><div class="score">VS</div><div class="team"><div class="logo">🛡️</div><b>'+g.away+'</b><div class="small">'+initials(g.away)+'</div></div></div><p class="center '+(locked?"locked":"")+'">🎯 <b>'+g.tip+'</b> &nbsp; Odd: <b class="gold">'+g.odd+'</b></p>'+(locked?'<p class="center">🔒 VIP only</p>':"")+"</div>"}
-function render(){
-$("userInfo").textContent=user?("Welcome, "+user.name+" ("+user.contact+")"):"Guest";
-$("vipStatus").textContent=vipActive()?("VIP active until "+new Date(user&&user.vipUntil).toDateString()):"VIP: Not active";
-let free=games.filter(g=>g.type==="free"),vip=games.filter(g=>g.type==="vip");
-$("freeBox").innerHTML=free.length?free.map(g=>gameCard(g,false)).join(""):"No free game posted yet.";
-$("vipBox").innerHTML=vip.length?vip.map(g=>gameCard(g,!vipActive())).join(""):"No VIP games posted yet."}
-function register(){let name=$("regName").value.trim(),contact=$("regContact").value.trim().toLowerCase();
-if(!name||!contact){$("regMsg").textContent="Enter name and phone or email.";return}
-if(!user||user.contact!==contact)user={name:name,contact:contact,vipUntil:null};else user.name=name;
-localStorage.setItem("ok_user",JSON.stringify(user));$("regMsg").textContent="✅ Welcome "+name;render();showPage("home")}
-function logout(){user=null;localStorage.removeItem("ok_user");render()}
-function hash(s){let h=0;for(let i=0;i<s.length;i++){h=((h<<5)-h+s.charCodeAt(i))|0}return Math.abs(h).toString(36).toUpperCase().padStart(6,"0").slice(0,6)}
-function makeCode(contact,days){let d=new Date();d.setDate(d.getDate()+Number(days));
-let exp=d.toISOString().slice(0,10).replaceAll("-","");
-return exp+"-"+hash(contact.trim().toLowerCase()+exp+SECRET)}
-function unlockVIP(){if(!user){$("vipMsg").textContent="Register first with your phone or email.";return}
-let code=$("vipCode").value.trim().toUpperCase(),parts=code.split("-");
-if(parts.length!==2){$("vipMsg").textContent="❌ Wrong code.";return}
-let exp=parts[0],date=exp.slice(0,4)+"-"+exp.slice(4,6)+"-"+exp.slice(6,8);
-if(hash(user.contact+exp+SECRET)!==parts[1]){$("vipMsg").textContent="❌ Code no match your phone/email.";return}
-if(new Date(date)<new Date()){$("vipMsg").textContent="❌ Code don expire.";return}
-user.vipUntil=date;localStorage.setItem("ok_user",JSON.stringify(user));
-$("vipMsg").textContent="✅ VIP unlocked until "+date;render()}
-function adminLogin(){if($("adminPin").value!==ADMIN_PIN){alert("Wrong PIN");return}
-$("adminLogin").classList.add("hidden");$("adminArea").classList.remove("hidden";sessionStorage.setItem("ok_admin","1");render()}
-function addGame(){let g={type:$("gType").value,league:$("gLeague").value||"Football",home:$("gHome").value,away:$("gAway").value,tip:$("gTip").value,odd:$("gOdd").value};
-if(!g.home||!g.away||!g.tip){alert("Fill home, away and tip");return}
-games.unshift(g);localStorage.setItem("ok_games",JSON.stringify(games));render();alert("✅ Game posted");showPage("home")}
-function clearGames(){games=[];localStorage.setItem("ok_games","[]");render();alert("Deleted")}
-function genCode(){let c=$("custContact").value.trim();if(!c){alert("Enter customer phone/email");return}
-$("genResult").textContent="Code: "+makeCode(c,$("custDays").value)}
-function predict(){let h=$("homeTeam").value.trim(),a=$("awayTeam").value.trim(),m=$("market").value,odd=parseFloat($("predOdd").value);
-if(!h||!a){$("predResult").innerHTML="Enter both teams.";return}
-let seed=0,s=(h+a+m).toLowerCase();for(let i=0;i<s.length;i++)seed+=s.charCodeAt(i)*(i+3);
-let base=45+(seed%35);if(odd>1)base=Math.round((100/odd)*0.92+(seed%9)-4);
-base=Math.max(5,Math.min(95,base));
-let verdict=base>=70?"🔥 Strong chance":base>=55?"✅ Good chance":base>=40?"⚠️ Risky":"❌ Low chance";
-$("predResult").innerHTML='<div class="prob">'+base+'%</div><p class="center"><b>'+h+' vs '+a+'</b><br>'+m+'<br>'+verdict+'</p>'}
-async function loadLive(){$("liveBox").innerHTML="Loading matches...";
-try{let d=new Date().toISOString().slice(0,10);
-let r=await fetch("https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d="+d+"&s=Soccer");
-let j=await r.json(),ev=j.events||[];
-if(!ev.length){$("liveBox").innerHTML="No matches found today.";return}
-$("liveBox").innerHTML=ev.slice(0,40).map(e=>'<div class="game"><span class="badge">'+(e.strLeague||"")+'</span><div class="teams"><div class="team">'+(e.strHomeTeamBadge?'<img src="'+e.strHomeTeamBadge+'">':"🛡️")+'<br><b>'+e.strHomeTeam+'</b></div><div><div class="score">'+(e.intHomeScore??"-")+" - "+(e.intAwayScore??"-")+'</div><div class="small">'+(e.strStatus||e.strTime||"")+'</div></div><div class="team">'+(e.strAwayTeamBadge?'<img src="'+e.strAwayTeamBadge+'">':"🛡️")+'<br><b>'+e.strAwayTeam+'</b></div></div><button class="btn2" onclick="useMatch(\''+e.strHomeTeam.replaceAll("'","")+'\',\''+e.strAwayTeam.replaceAll("'","")+'\')">Predict This Match</button></div>').join("");
-}catch(e){$("liveBox").innerHTML="Live scores no load. Check internet, tap Refresh again."}}
-function useMatch(h,a){$("homeTeam").value=h;$("awayTeam").value=a;showPage("home");window.scrollTo(0,900)}
-render();
-</script><script>
-let logoCache=JSON.parse(localStorage.getItem("ok_logos")||"{}");
-async function loadLogos(){
-document.querySelectorAll(".team").forEach(async el=>{
-let nameEl=el.querySelector("b");if(!nameEl)return;
-let name=nameEl.textContent.trim();
-if(logoCache[name]){let d=el.querySelector(".logo");if(d)d.innerHTML='<img src="'+logoCache[name]+'">';return}
-try{let r=await fetch("https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t="+encodeURIComponent(name));
-let j=await r.json();let t=j.teams&&j.teams[0];
-if(t&&t.strBadge){logoCache[name]=t.strBadge;localStorage.setItem("ok_logos",JSON.stringify(logoCache));
-let d=el.querySelector(".logo");if(d)d.innerHTML='<img src="'+t.strBadge+'">'}}catch(e){}
-})}
-let st=document.createElement("style");st.textContent=".team small{display:none!important}";document.head.appendChild(st);let oldRender=render;render=function(){oldRender();loadLogos()};loadLogos();
-</script><script>
-setInterval(()=>{document.querySelectorAll("small,span",div).forEach(e=>{if(e.textContent.trim().length==1&&e.children.length==0)e.remove()})},500);
-</script><script>
-setInterval(()=>{document.querySelectorAll(".team,.teams,.card").forEach(el=>{el.childNodes.forEach(n=>{if(n.nodeType==3&&n.textContent.trim().length==1)n.remove()})})},500);
-</script><script>
-setInterval(()=>{if(document.getElementById("okPrices"))return;
-let h=[...document.querySelectorAll("h1,h2,h3,div")].find(e=>e.children.length==0&&e.textContent.includes("VIP Payment"));
-if(!h)return;let d=document.createElement("div");d.id="okPrices";
-d.innerHTML='<div style="background:#0b2a4a;border:1px solid #f5c518;border-radius:14px;padding:14px;margin:14px 0;line-height:2"><b>👑 VIP Prices</b><br>📅 Daily: <b>$4 USD / USDT</b><br>📅 Weekly: <b>$8 USD / USDT</b><br>📅 Monthly: <b>$15 USD / USDT</b><br><small>Or equivalent in Liberian Dollars (LRD)</small></div>';
-h.after(d)},500);
-</script><script>
-setInterval(()=>{
-document.querySelectorAll("*").forEach(e=>{
-if(e.children.length==0 && /^[A-Z]$/.test(e.textContent.trim())) e.remove();
-});
-},500);
-</script><script>
-setInterval(()=>{if(document.getElementById("okShare"))return;
-let b=document.createElement("button");b.id="okShare";b.textContent="📲 Share OddsKing VIP";
-b.style.cssText="position:fixed;right:14px;bottom:86px;z-index:999;background:#25D366;color:#fff;border:0;padding:12px 16px;border-radius:30px;font-weight:bold";
-b.onclick=()=>{let t="👑 OddsKing VIP - Daily Free Pick + VIP Tips\nhttps://noblebattalion89-glitch.github.io/Oddskingvip/";
-navigator.share?navigator.share({text:t}):window.open("https://wa.me/?text="+encodeURIComponent(t))};
-document.body.appendChild(b)},500);
-</script><script>
-setInterval(()=>{let b=document.getElementById("okShare");if(b)b.style.width="auto"},500);
-</script><script>
-setInterval(()=>{if(document.getElementById("okCopy"))return;
-let p=document.getElementById("okPrices");if(!p)return;
-let d=document.createElement("div");d.id="okCopy";
-let items=[["Copy Agent Name","Foday Kromah"],["Copy MTN / Natal","+231880709432"],["Copy Orange","+231777142512"],["Copy BNB Cash App","+231880709432"],["Copy USDT TRC20","TZ29jXatkNRCauGQzUhaLGEik8wRBiKSDm"]];
-items.forEach(x=>{let b=document.createElement("button");b.textContent="📋 "+x[0];
-b.style.cssText="width:auto;display:block;margin:8px 0;padding:10px 14px;border-radius:20px;border:0;background:#f5c518;color:#000;font-weight:bold";
-b.onclick=()=>{navigator.clipboard.writeText(x[1]);b.textContent="✅ Copied!"};
-d.appendChild(b)});
-p.after(d)},500);
-</script><script>
-setInterval(()=>{let b=document.getElementById("okShare");let p=document.getElementById("okPrices");
-if(b)b.style.display=(p&&p.offsetParent)?"none":"block"},500);
-</script></body></html>
+<button onclick="register()">Register /
