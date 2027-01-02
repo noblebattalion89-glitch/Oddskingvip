@@ -152,4 +152,17 @@ $("liveBox").innerHTML=ev.slice(0,40).map(e=>'<div class="game"><span class="bad
 }catch(e){$("liveBox").innerHTML="Live scores no load. Check internet, tap Refresh again."}}
 function useMatch(h,a){$("homeTeam").value=h;$("awayTeam").value=a;showPage("home");window.scrollTo(0,900)}
 render();
+</script><script>
+let logoCache=JSON.parse(localStorage.getItem("ok_logos")||"{}");
+async function loadLogos(){
+document.querySelectorAll(".team").forEach(async el=>{
+let nameEl=el.querySelector("b");if(!nameEl)return;
+let name=nameEl.textContent.trim();
+if(logoCache[name]){let d=el.querySelector(".logo");if(d)d.innerHTML='<img src="'+logoCache[name]+'">';return}
+try{let r=await fetch("https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t="+encodeURIComponent(name));
+let j=await r.json();let t=j.teams&&j.teams[0];
+if(t&&t.strBadge){logoCache[name]=t.strBadge;localStorage.setItem("ok_logos",JSON.stringify(logoCache));
+let d=el.querySelector(".logo");if(d)d.innerHTML='<img src="'+t.strBadge+'">'}}catch(e){}
+})}
+let oldRender=render;render=function(){oldRender();loadLogos()};loadLogos();
 </script></body></html>
