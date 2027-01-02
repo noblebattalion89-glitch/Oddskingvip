@@ -107,7 +107,7 @@ function initials(n){return n.split(" ").map(x=>x[0]).join("").slice(0,3).toUppe
 function gameCard(g,locked){return '<div class="game"><span class="badge">'+g.league+'</span><div class="teams '+(locked?"locked":"")+'"><div class="team"><div class="logo">🛡️</div><b>'+g.home+'</b><div class="small">'+initials(g.home)+'</div></div><div class="score">VS</div><div class="team"><div class="logo">🛡️</div><b>'+g.away+'</b><div class="small">'+initials(g.away)+'</div></div></div><p class="center '+(locked?"locked":"")+'">🎯 <b>'+g.tip+'</b> &nbsp; Odd: <b class="gold">'+g.odd+'</b></p>'+(locked?'<p class="center">🔒 VIP only</p>':"")+"</div>"}
 function render(){
 $("userInfo").textContent=user?("Welcome, "+user.name+" ("+user.contact+")"):"Guest";
-$("vipStatus").textContent=vipActive()?("VIP active until "+new Date(user.vipUntil).toDateString()):"VIP: Not active";
+$("vipStatus").textContent=vipActive()?("VIP active until "+new Date(user&&user.vipUntil).toDateString()):"VIP: Not active";
 let free=games.filter(g=>g.type==="free"),vip=games.filter(g=>g.type==="vip");
 $("freeBox").innerHTML=free.length?free.map(g=>gameCard(g,false)).join(""):"No free game posted yet.";
 $("vipBox").innerHTML=vip.length?vip.map(g=>gameCard(g,!vipActive())).join(""):"No VIP games posted yet."}
