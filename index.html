@@ -1,151 +1,135 @@
 <!DOCTYPE html>
-<html><head>
+<html lang="en"><head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OddsKing VIP</title><link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/jpeg" href="IMG-20261231-WA2005.jpg">
-<meta name="theme-color" content="#0b0f19">
+<title>OddsKing VIP</title>
 <style>
-body{background:#0b0f19;color:#fff;font-family:Arial;margin:0;padding:14px;padding-bottom:90px}
-h1{text-align:center;color:gold;margin-bottom:4px}
-#welcome{text-align:center;color:#ffd700;font-weight:bold}
-#vipStatus{text-align:center;color:#aaa;font-size:13px;margin:4px}
-.btns{display:flex;gap:8px;overflow:auto;padding:8px 0}
-button{background:#1d2942;color:#fff;border:1px solid gold;padding:10px 14px;border-radius:20px;white-space:nowrap}
-button.active{background:gold;color:#000;font-weight:bold}
-.card{background:#151c2e;padding:14px;margin:12px 0;border-radius:14px}
-.free{border:2px solid #2ecc71}.vip{border:2px solid gold}
-.match{padding:12px 0;border-bottom:1px solid #333}
-.teams{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:center}
-.team{flex:1}.team img{width:52px;height:52px;object-fit:contain}
-small{color:#aaa}.odds{display:flex;gap:8px;margin-top:10px}.odds button{flex:1;border-radius:10px}
-.page{display:none}.page.show{display:block}
-.bottom{position:fixed;left:0;right:0;bottom:0;background:#111827;display:flex;border-top:1px solid gold;z-index:99}
-.bottom button{flex:1;background:none;border:none;border-radius:0;padding:10px 2px;font-size:12px}
-.bottom button.active{background:gold;color:#000}
-.price{font-size:28px;color:gold;font-weight:bold}
-input,select{width:100%;padding:12px;border-radius:10px;border:none;box-sizing:border-box;margin:8px 0}
-.gold{color:gold}.green{color:#2ecc71}
-body{font-size:19px}.match{font-size:20px}.teams{font-size:20px;font-weight:bold}.odds{font-size:20px}small{font-size:16px}.card{padding:20px}.card{font-size:20px!important;line-height:1.6}.card b{font-size:22px!important}h1{font-size:34px!important}h2{font-size:26px!important}.btn{font-size:19px!important;padding:16px!important}</style></head><body>
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:#fff;font-family:Arial;padding:16px 14px 95px}
+.gold{color:#ffc933}.card{background:#0b1d36;border:1px solid #8a6a16;border-radius:16px;padding:16px;margin:14px 0}
+button{background:#ffc933;border:0;border-radius:12px;padding:13px;font-weight:bold;width:100%;margin-top:10px}
+.page{display:none}.page.on{display:block}
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#081a31;border-top:2px solid #ffc933;display:flex}
+.bottom button{flex:1;background:none;color:#fff;border-radius:0;margin:0;padding:12px 2px;font-size:13px}
+.bottom button.on{color:#ffc933}
+.code{background:#0e2a52;border-radius:12px;padding:14px;margin-top:12px;text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid button{background:#10233f;color:#fff;border:1px solid #ffc933}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #345;background:#10233f;color:#fff;margin-top:10px}
+#logo{font-size:26px;font-weight:bold;color:#ffc933;text-align:center;cursor:pointer}
+.center{text-align:center}
+</style></head><body>
 
-<h1 id="logo">👑 OddsKing VIP</h1>
-<div id="welcome"></div><div id="vipStatus">VIP: Not active 🔒</div>
+<div id="logo">👑 OddsKing VIP</div>
+<p class="center" id="vipStatus">VIP: Not active</p>
 
-<div id="home" class="page show">
-<div class="card free"><h2>🆓 FREE GAME OF THE DAY</h2>
-<p>⚽ <b>West Sydney Wanderers vs Macarthur Sydney</b></p>
-<p>🎯 Pick: <b>Home Win</b></p><p>📈 Odds: <b class="green">1.617</b></p>
-<p>🕗 8:00 AM &nbsp; 📅 1/1/2027</p></div>
-
-<div class="card vip"><h2>👑 VIP TICKET</h2><div id="vipTicket">
-<p>🔒 Locked. Pay for VIP, then enter code wey Admin send give you.</p>
-<button onclick="show('codes',document.querySelectorAll('.bottom button')[2])">Unlock VIP</button>
+<section id="matches" class="page on">
+<h2>⚽ Matches</h2>
+<div class="card center">
+<h3 class="gold">Free Daily Odds</h3>
+<p id="freePick">Today free pick go show here</p>
+<p>Total Odds: <b class="gold" id="freeOdd">1.80</b></p>
+<div class="code">1xBet Code: <b id="freeCode">EDIT123</b>
+<button onclick="copyBet(document.getElementById('freeCode').innerText,'1xBet')">Copy & Bet</button></div>
+</div>
+<div class="card"><h3 class="gold">Place Bet Direct</h3><div class="grid">
+<button onclick="openBook('1xBet')">1xBet</button>
+<button onclick="openBook('Bettomax')">Bettomax</button>
+<button onclick="openBook('betPawa')">betPawa</button>
+<button onclick="openBook('Nicebet')">Nicebet</button>
+<button onclick="openBook('SportyBet')">SportyBet</button>
+<button onclick="openBook('Premier Bet')">Premier Bet</button>
 </div></div>
+</section>
 
-<div class="btns" id="btns"></div><div id="app">Loading matches...</div>
-</div>
+<section id="codes" class="page">
+<h2>🎟 Booking Codes</h2>
+<div id="allCodes"></div>
+</section>
 
-<div id="price" class="page">
-<div class="card"><h2>💎 Daily VIP</h2><p class="price">$3</p><p>Or equivalent in LRD</p><button onclick="buy('Daily VIP $3')">Join VIP</button></div>
-<div class="card"><h2>🔥 Weekly VIP</h2><p class="price">$5</p><p>Or equivalent in LRD</p><button onclick="buy('Weekly VIP $5')">Join VIP</button></div>
-<div class="card"><h2>👑 Monthly VIP</h2><p class="price">$20</p><p>Or equivalent in LRD</p><button onclick="buy('Monthly VIP $20')">Join VIP</button></div>
-<div class="card"><h2>💳 Payment Details</h2><p><b>Agent Name:</b> Foday Kromah</p><p><b>MTN:</b> +231880709432</p><p><b>Orange:</b> +231777142512</p><p><b>BNB Cash App:</b> +231880709432</p><p><b>Crypto (TRC20):</b><br><small>TZ29jXatkNRCauGQzUhaLGEik8wRBiKSDm</small></p>
-<button onclick="navigator.clipboard.writeText('TZ29jXatkNRCauGQzUhaLGEik8wRBiKSDm');alert('Wallet copied!')">Copy Crypto Wallet</button>
-<p>After payment, send screenshot to WhatsApp. Admin go send your activation code.</p></div>
-</div>
-
-<div id="codes" class="page">
-<div class="card"><h2>🔑 Activate VIP</h2>
-<input id="actCode" placeholder="Enter code from Admin">
+<section id="vip" class="page">
+<h2>👑 VIP Plans</h2>
+<div class="card"><h3 class="gold">Daily VIP</h3><p>Odds 2 - 3+</p><button onclick="buy('Daily VIP')">Buy Daily</button></div>
+<div class="card"><h3 class="gold">Weekly VIP</h3><p>Odds 3 - 4+</p><button onclick="buy('Weekly VIP')">Buy Weekly</button></div>
+<div class="card"><h3 class="gold">Monthly VIP</h3><p>Odds 4 - 5+</p><button onclick="buy('Monthly VIP')">Buy Monthly</button></div>
+<div class="card"><h3>Activate VIP</h3>
+<input id="actCode" placeholder="Enter activation code">
 <button onclick="activate()">Activate</button><p id="actMsg"></p></div>
-<div id="vipCodes"><div class="card"><h2>🎟️ VIP Booking Codes</h2><p>🔒 Locked until VIP activation.</p></div></div>
-</div>
+</section>
 
-<div id="more" class="page"><div class="card"><h2>➕ More</h2>
-<p>📊 Yesterday Results ✅<br><br>Aston Villa vs Liverpool<br>Pick: Over 2.5<br>Score: 2-5 ✅ Won<br><br>Manchester United vs Sunderland<br>Pick: Over 1.5<br>Score: 2-0 ✅ Won</p>
-<p>🔥 Sure 2 Odds<br>🔒 VIP only</p><p>⭐ Banker of the Day<br>🔒 VIP only</p>
-<p>📞 <a href="https://wa.me/231880709432" style="color:gold">Chat Admin on WhatsApp</a></p></div></div>
+<section id="stats" class="page">
+<h2>📊 Stats</h2>
+<div class="card"><h3 class="gold">Prediction Record</h3><p>Won: 0<br>Lost: 0<br>Pending: 0</p></div>
+</section>
 
-<div id="settings" class="page"><div class="card"><h2>⚙️ Settings</h2>
-<p>Your Name</p><input id="nameInput" placeholder="Enter name">
-<button onclick="saveName()">Save</button></div></div>
+<section id="more" class="page">
+<h2>⚙ More</h2>
+<div class="card"><p><b>Account:</b> Guest</p><p id="accStatus">VIP not active</p>
+<button onclick="whatsapp()">WhatsApp Support</button>
+<button onclick="loginAdmin()">Open Admin</button></div>
+<div id="adminArea"></div>
+</section>
 
-<div id="admin" class="page"><div class="card"><h2 class="gold">👑 Admin</h2>
-<input id="custName" placeholder="Customer name / number">
-<select id="plan"><option value="1">Daily VIP</option><option value="7">Weekly VIP</option><option value="30">Monthly VIP</option></select>
-<button onclick="genCode()">Confirm Payment - Generate Code</button>
-<p id="genOut" class="green"></p></div></div>
-
-<div class="bottom">
-<button class="active" onclick="show('home',this)">🏠<br>Home</button>
-<button onclick="show('price',this)">💎<br>Price</button>
-<button onclick="show('codes',this)">🎟️<br>Codes</button>
-<button onclick="show('more',this)">➕<br>More</button>
-<button onclick="show('settings',this)">⚙️<br>Settings</button></div>
-
-<button onclick="navigator.share({title:'OddsKing VIP',text:'Join OddsKing VIP 👑',url:'https://noblebattalion89-glitch.github.io/Oddskingvip/'})" style="position:fixed;bottom:90px;right:20px;background:gold;color:#000;padding:14px 18px;border-radius:30px;font-weight:bold;z-index:99">📤 Share App</button>
+<nav class="bottom">
+<button class="nav on" onclick="showPage('matches',this)">⚽<br>Matches</button>
+<button class="nav" onclick="showPage('codes',this)">🎟<br>Codes</button>
+<button class="nav" onclick="showPage('vip',this)">👑<br>VIP</button>
+<button class="nav" onclick="showPage('stats',this)">📊<br>Stats</button>
+<button class="nav" onclick="showPage('more',this)">⚙<br>More</button>
+</nav>
 
 <script>
-function show(id,b){document.querySelectorAll('.page').forEach(x=>x.classList.remove('show'));document.getElementById(id).classList.add('show');document.querySelectorAll('.bottom button').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');window.scrollTo(0,0)}
-function buy(p){window.open('https://wa.me/231880709432?text='+encodeURIComponent('Hello OddsKing VIP, I want '+p+'. I go send payment screenshot.'))}
-function saveName(){let n=document.getElementById('nameInput').value.trim();if(!n)return alert('Enter name');localStorage.setItem('userName',n);showWelcome();alert('Saved!')}
-function showWelcome(){let n=localStorage.getItem('userName');document.getElementById('welcome').textContent=n?'Welcome, '+n+' 👑':'';if(n)document.getElementById('nameInput').value=n}
-function hash(s){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){let c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return(h2>>>0)+'-'+(h1>>>0)}
-let taps=0;document.getElementById('logo').onclick=()=>{taps++;setTimeout(()=>taps=0,3000);if(taps>=5){taps=0;let p=prompt('Admin password');if(p&&hash(p)==='2331336928-2286385044')show('admin');else if(p)alert('Wrong password')}};
-function makeCode(days){let e=(Date.now()+days*86400000).toString(36).toUpperCase();let c=(+hash('OKVIP'+e+days).split('-')[0]).toString(36).toUpperCase().slice(0,6);return'OK-'+days+'-'+e+'-'+c}
-function genCode(){document.getElementById('genOut').innerText='Code for '+document.getElementById('custName').value+': '+makeCode(+document.getElementById('plan').value)}
-function activate(){let a=document.getElementById('actCode').value.trim().toUpperCase().split('-');let m=document.getElementById('actMsg');
-if(a.length!=4)return m.innerText='❌ Invalid code';
-let days=+a[1],e=a[2],c=(+hash('OKVIP'+e+days).split('-')[0]).toString(36).toUpperCase().slice(0,6),exp=parseInt(e,36);
-if(c!==a[3])return m.innerText='❌ Invalid code';
-if(Date.now()>exp)return m.innerText='❌ Code expired';
-localStorage.setItem('vipExp',exp);m.innerText='✅ VIP activated!';checkVIP()}
-try{checkVIP()}catch(e){if(Date.now()<localStorage.getItem('vipExp'))loadVipCodes()}function checkVIP(){let exp=+localStorage.getItem('vipExp');
-if(exp&&Date.now()<exp){document.getElementById('vipStatus').innerText='VIP: Active until '+new Date(exp).toLocaleDateString()+' ✅';
-document.getElementById('vipTicket').innerHTML='<p class="green">✅ VIP open. Go Codes page see today VIP ticket.</p>';
-loadVipCodes()}}
-function loadVipCodes(){document.getElementById('vipCodes').innerHTML='Loading codes...';
-fetch('https://docs.google.com/spreadsheets/d/1vIj3dWBISo9OuXxHJ4F01E9qSbCBDZgG2ebntzDHs8M/export?format=csv&gid=0'
-.then(r=>r.text()).then(t=>{let rows=t.trim().split('\n').slice(1),h='';
-rows.forEach(r=>{let c=r.split(',').map(x=>x.replaceAll('"','').trim());
-if(c[0])h+=`<div class="card vip"><h3>${c[1]||'VIP Ticket'}</h3><p>${c[2]||''}</p><h2>${c[0]}</h2><p>${c[3]||''}</p><button onclick="navigator.clipboard.writeText('${c[0]}');alert('Copied!')">Copy Code</button></div>`});
-document.getElementById('vipCodes').innerHTML=h||'<div class="card">No VIP ticket yet today.</div>'})
-.catch(()=>document.getElementById('vipCodes').innerHTML='<div class="card">VIP ticket no load. Check internet.</div>')}
-const leagues=[{name:'Premier League',id:'eng.1'},{name:'La Liga',id:'esp.1'},{name:'Champions League',id:'uefa.champions'},{name:'Serie A',id:'ita.1'},{name:'Bundesliga',id:'ger.1'},{name:'Ligue 1',id:'fra.1'}];
-let current=0;
-function buttons(){document.getElementById('btns').innerHTML=leagues.map((l,i)=>'<button class="'+(i==current?'active':'')+'" onclick="load('+i+')">'+l.name+'</button>').join('')}
-async function load(i){current=i;buttons();const l=leagues[i],app=document.getElementById('app');app.innerHTML='Loading '+l.name+'...';
-try{const d=await(await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+l.id+'/scoreboard')).json(),games=d.events||[];
-let html='<div class="card"><h2>'+l.name+' ('+games.length+')</h2>';if(!games.length)html+='<p>No matches this week</p>';
-games.forEach(g=>{const c=g.competitions[0].competitors,home=c.find(x=>x.homeAway=='home'),away=c.find(x=>x.homeAway=='away');
-html+='<div class="match"><div class="teams"><div class="team"><img src="'+home.team.logo+'"><br><b>'+home.team.displayName+'</b></div><b>'+(g.status.type.state=='pre'?'VS':home.score+' - '+away.score)+'</b><div class="team"><img src="'+away.team.logo+'"><br><b>'+away.team.displayName+'</b></div></div><small>'+new Date(g.date).toLocaleString()+' - '+g.status.type.shortDetail+'</small><div class="odds"><button onclick="pick(this)">1</button><button onclick="pick(this)">X</button><button onclick="pick(this)">2</button></div></div>'});
-app.innerHTML=html+'</div>'}catch(e){app.innerHTML='<div class="card">'+l.name+' no load</div>'}}
-function pick(b){b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active')}
-showWelcome();checkVIP();load(0);
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-async function loadVipCodes(){
-try{let exp=+localStorage.getItem('vipExp')||0;
-const res=await fetch('https://docs.google.com/spreadsheets/deets/d/1vIj3dWBISo9OuXx1vIj3dWBISo9OuXxeets/d/1vIj3dWBISo9OuXxHJ4F01E9qSbCBDZgG2ebntzDHs8M();let rows=text.trim().split('\n').slice(1);
-let h='',free='',virt='';
-rows.forEach(r=>{
-let c=r.split(',').map(x=>x.replace(/"/g,'').trim());
-if(!c[0])return;
-let type=c[0].toUpperCase();
-let result=c[4]?'<div class="muted">Result: '+c[4]+'</div>':'';
-let card=`<div class="card"><h3 style="font-size:26px">${c[2]}</h3><p style="font-size:22px">${c[3]} • ${c[4]}</p><p style="font-size:20px">${c[5]}</p><h2 style="font-size:34px">${c[1]}</h2><button style="font-size:20px;padding:14px" onclick="navigator.clipboard.writeText('${c[1]}');alert('Code Copied!')">Copy Code</button></div>`;
-if(type=='FREE'){free+=card;}else if(type=='VIRTUAL'){virt+=card;}
-else h+=card;
-});
-document.getElementById('vipCodes').innerHTML=free+virt+(exp>new Date().getTime()?h:'<div class="card"><h2>🔒 VIP Codes Locked</h2></div>');
-}catch(e){console.log(e);}
+var admin=false;
+var CONFIG={whatsapp:'',adminPass:'1234'};
+var books={'1xBet':'https://1xbet.com.lr','Bettomax':'https://bettomax-lbr.com','betPawa':'https://www.betpawa.lr','Nicebet':'https://www.nicebet.com.lr','SportyBet':'https://www.sportybet.com','Premier Bet':'https://www.premierbet.com.lr'};
+var codes=[
+{plan:'Free',book:'1xBet',title:'Free Daily Odds',odd:'1.80',code:'EDIT123',status:'Pending'},
+{plan:'Daily',book:'1xBet',title:'Daily VIP',odd:'2.50',code:'EDIT456',status:'Pending'},
+{plan:'Weekly',book:'Bettomax',title:'Weekly VIP',odd:'3.50',code:'EDIT789',status:'Pending'}
+];
+function el(id){return document.getElementById(id)}
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(function(p){p.classList.remove('on')});
+el(id).classList.add('on');
+document.querySelectorAll('.nav').forEach(function(n){n.classList.remove('on')});
+if(btn)btn.classList.add('on');
+window.scrollTo(0,0);
 }
-loadVipCodes();async function loadVipCodes(){try{const res=await fetch('https://docs.google.com/spreadsheets/d/1vIj3dWBISo9OuXxHJ4F01E9qSbCBDZgG2ebntzDHs8M/export?format=csv&gid=0');const text=await res.text();let rows=text.trim().split('\n').slice(1);let free='',virt='',h='';rows.forEach(r=>{let c=r.split(',');if(!c[1])return;let type=c[0].trim().toUpperCase();let card=`<div class="card"><h3 style="font-size:26px">${c[2]}</h3><p style="font-size:22px">${c[3]} - ${c[4]}</p><p style="font-size:20px">${c[5]}</p><h2 style="font-size:34px">${c[1]}</h2><button style="font-size:20px;padding:14px" onclick="navigator.clipboard.writeText('${c[1]}');alert('Code Copied!')">Copy Code</button></div>`;if(type=='FREE'){free+=card;}else if(type=='VIRTUAL'){virt+=card;}else h+=card;});document.getElementById('vipCodes').innerHTML=free+virt+((typeof exp!=='undefined'&&exp>new Date().getTime())?h:'<div class="card"><h2>VIP Codes Locked</h2></div>');}catch(e){console.log(e);}}loadVipCodes();setInterval(()=>load(current),60000);</script><script>
-setTimeout(function(){
-  document.querySelectorAll('div').forEach(function(e){
-    if(e.textContent.trim()=='Loading matches...'){
-      e.style.display='none';
-    }
-  });
-  var b=document.querySelector('.bottom');
-  if(b){b.style.zIndex='99999';b.style.pointerEvents='auto';}
-},2000);
-</script></body></html>
+function vipActive(){return admin||Number(localStorage.getItem('vipExp')||0)>Date.now()}
+function render(){
+var h='';
+codes.forEach(function(c){
+var see=c.plan=='Free'||vipActive();
+h+='<div class="card"><b class="gold">'+c.plan+' - '+c.status+'</b><h3>'+c.title+'</h3><p>'+c.book+' | Total Odds: <b class="gold">'+c.odd+'</b></p><div class="code">';
+h+=see?c.book+' Code: <b>'+c.code+'</b><button onclick="copyBet(\''+c.code+'\',\''+c.book+'\')">Copy & Bet</button>'
+:'🔒 <b class="gold">VIP Code Hidden</b><button onclick="showPage(\'vip\')">Unlock VIP</button>';
+h+='</div></div>';
+});
+el('allCodes').innerHTML=h;
+el('vipStatus').innerText=vipActive()?'VIP: Active 👑':'VIP: Not active';
+el('accStatus').innerText=vipActive()?'VIP active':'VIP not active';
+}
+function openBook(n){window.open(books[n],'_blank')}
+function copyBet(code,book){if(navigator.clipboard)navigator.clipboard.writeText(code);alert('Code copied: '+code);openBook(book)}
+function buy(plan){alert('Buy '+plan+'\nPay admin, then send payment screenshot on WhatsApp.');whatsapp()}
+function whatsapp(){if(CONFIG.whatsapp)window.open('https://wa.me/'+CONFIG.whatsapp,'_blank');else alert('Admin never set WhatsApp yet')}
+function activate(){
+var code=el('actCode').value.trim();
+if(!code){el('actMsg').innerText='Enter code';return}
+el('actMsg').innerText='Invalid or expired code';
+}
+function loginAdmin(){
+if(prompt('Admin Password')!==CONFIG.adminPass){alert('Wrong password');return}
+admin=true;render();
+el('adminArea').innerHTML='<div class="card"><h3 class="gold">Admin Mode ON</h3><button onclick="addCode()">Add Booking Code</button><button onclick="location.reload()">Close Admin</button></div>';
+alert('Admin Mode ON. All codes unlocked.');
+}
+function addCode(){
+var book=prompt('Bookie','1xBet');if(!book)return;
+var code=prompt('Booking Code');if(!code)return;
+codes.unshift({plan:prompt('Plan: Free, Daily, Weekly','Daily'),book:book,title:prompt('Title','VIP Code'),odd:prompt('Total Odds','2.50'),code:code,status:'Pending'});
+render();showPage('codes');
+}
+render();
+</script>
+</body></html>
