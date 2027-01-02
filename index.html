@@ -167,4 +167,6 @@ let d=el.querySelector(".logo");if(d)d.innerHTML='<img src="'+t.strBadge+'">'}}c
 let st=document.createElement("style");st.textContent=".team small{display:none!important}";document.head.appendChild(st);let oldRender=render;render=function(){oldRender();loadLogos()};loadLogos();
 </script><script>
 setInterval(()=>{document.querySelectorAll("small,span",div).forEach(e=>{if(e.textContent.trim().length==1&&e.children.length==0)e.remove()})},500);
+</script><script>
+setInterval(()=>{document.querySelectorAll(".team,.teams,.card").forEach(el=>{el.childNodes.forEach(n=>{if(n.nodeType==3&&n.textContent.trim().length==1)n.remove()})})},500);
 </script></body></html>
