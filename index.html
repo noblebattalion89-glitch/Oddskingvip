@@ -102,7 +102,7 @@ if(!games.length)games=[
 {type:"vip",league:"Bundesliga",home:"Bayern Munich",away:"Dortmund",tip:"Over 2.5 Goals",odd:"1.55"}];
 function $(id){return document.getElementById(id)}
 function showPage(p){["home","live","vip","account","admin"].forEach(x=>$("page-"+x).classList.toggle("hidden",x!==p));window.scrollTo(0,0);if(p==="live")loadLive()}
-function vipActive(){return user&&user.vipUntil&&new Date(user.vipUntil)>new Date()}
+function vipActive(){return sessionStorage.getItem("ok_admin")==="1"|| user&&user.vipUntil&&new Date(user.vipUntil)>new Date()}
 function initials(n){return n.split(" ").map(x=>x[0]).join("").slice(0,3).toUpperCase()}
 function gameCard(g,locked){return '<div class="game"><span class="badge">'+g.league+'</span><div class="teams '+(locked?"locked":"")+'"><div class="team"><div class="logo">🛡️</div><b>'+g.home+'</b><div class="small">'+initials(g.home)+'</div></div><div class="score">VS</div><div class="team"><div class="logo">🛡️</div><b>'+g.away+'</b><div class="small">'+initials(g.away)+'</div></div></div><p class="center '+(locked?"locked":"")+'">🎯 <b>'+g.tip+'</b> &nbsp; Odd: <b class="gold">'+g.odd+'</b></p>'+(locked?'<p class="center">🔒 VIP only</p>':"")+"</div>"}
 function render(){
@@ -129,7 +129,7 @@ if(new Date(date)<new Date()){$("vipMsg").textContent="❌ Code don expire.";ret
 user.vipUntil=date;localStorage.setItem("ok_user",JSON.stringify(user));
 $("vipMsg").textContent="✅ VIP unlocked until "+date;render()}
 function adminLogin(){if($("adminPin").value!==ADMIN_PIN){alert("Wrong PIN");return}
-$("adminLogin").classList.add("hidden");$("adminArea").classList.remove("hidden")}
+$("adminLogin").classList.add("hidden");$("adminArea").classList.remove("hidden";sessionStorage.setItem("ok_admin","1");render()}
 function addGame(){let g={type:$("gType").value,league:$("gLeague").value||"Football",home:$("gHome").value,away:$("gAway").value,tip:$("gTip").value,odd:$("gOdd").value};
 if(!g.home||!g.away||!g.tip){alert("Fill home, away and tip");return}
 games.unshift(g);localStorage.setItem("ok_games",JSON.stringify(games));render();alert("✅ Game posted");showPage("home")}
