@@ -164,5 +164,5 @@ let j=await r.json();let t=j.teams&&j.teams[0];
 if(t&&t.strBadge){logoCache[name]=t.strBadge;localStorage.setItem("ok_logos",JSON.stringify(logoCache));
 let d=el.querySelector(".logo");if(d)d.innerHTML='<img src="'+t.strBadge+'">'}}catch(e){}
 })}
-let oldRender=render;render=function(){oldRender();loadLogos()};loadLogos();
+let st=document.createElement("style");st.textContent=".team small{display:none}";document.head.appendChild(st);let oldRender=render;render=function(){oldRender();loadLogos()};loadLogos();
 </script></body></html>
