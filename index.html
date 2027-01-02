@@ -1,135 +1,49 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OddsKing VIP</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#071426;color:#fff;font-family:Arial;padding:16px 14px 95px}
-.gold{color:#ffc933}.card{background:#0b1d36;border:1px solid #8a6a16;border-radius:16px;padding:16px;margin:14px 0}
+*{box-sizing:border-box}body{margin:0;background:#071426;color:#fff;font-family:Arial;padding:16px 14px 95px}
+.gold{color:#ffc933}.center{text-align:center}.card{background:#0b1d36;border:1px solid #8a6a16;border-radius:16px;padding:16px;margin:14px 0}
 button{background:#ffc933;border:0;border-radius:12px;padding:13px;font-weight:bold;width:100%;margin-top:10px}
+input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #345;background:#10233f;color:#fff;margin-top:10px}
 .page{display:none}.page.on{display:block}
 .bottom{position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#081a31;border-top:2px solid #ffc933;display:flex}
-.bottom button{flex:1;background:none;color:#fff;border-radius:0;margin:0;padding:12px 2px;font-size:13px}
+.bottom button{flex:1;background:none;color:#fff;border-radius:0;margin:0;padding:12px 2px;font-size:12px}
 .bottom button.on{color:#ffc933}
 .code{background:#0e2a52;border-radius:12px;padding:14px;margin-top:12px;text-align:center}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.grid button{background:#10233f;color:#fff;border:1px solid #ffc933}
-input{width:100%;padding:13px;border-radius:10px;border:1px solid #345;background:#10233f;color:#fff;margin-top:10px}
-#logo{font-size:26px;font-weight:bold;color:#ffc933;text-align:center;cursor:pointer}
-.center{text-align:center}
+.logo{width:64px;height:64px;margin:auto;border:3px solid #ffc933;border-radius:50%;display:grid;place-items:center;font-size:24px;background:#123d22}
+.team{display:flex;align-items:center;justify-content:space-between;text-align:center}
+.badge{width:52px;height:52px;border:2px solid #ffc933;border-radius:50%;display:grid;place-items:center;font-weight:bold;background:#10233f;margin:auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid button{background:#10233f;color:#fff;border:1px solid #ffc933}
+.locked{filter:blur(5px)}
 </style></head><body>
 
-<div id="logo">👑 OddsKing VIP</div>
+<div class="logo">👑</div>
+<h2 class="center gold" style="margin:8px">OddsKing VIP</h2>
 <p class="center" id="vipStatus">VIP: Not active</p>
+<p class="center" id="userText">Guest</p>
 
 <section id="matches" class="page on">
 <h2>⚽ Matches</h2>
-<div class="card center">
-<h3 class="gold">Free Daily Odds</h3>
-<p id="freePick">Today free pick go show here</p>
-<p>Total Odds: <b class="gold" id="freeOdd">1.80</b></p>
-<div class="code">1xBet Code: <b id="freeCode">EDIT123</b>
-<button onclick="copyBet(document.getElementById('freeCode').innerText,'1xBet')">Copy & Bet</button></div>
-</div>
+<div class="card"><h3 class="gold">🆓 Free Game Today (1 Game)</h3><div id="freeBox"></div></div>
+<div class="card"><h3 class="gold">👑 VIP Games Today (3-4 Matches)</h3><div id="vipBox"></div></div>
+<div class="card"><h3 class="gold">🔴 Live Scores / Results</h3><div id="liveBox"></div>
+<p>Live API never connect yet. Admin fit update scores for Admin page.</p></div>
+<div class="card"><h3 class="gold">🤖 Auto Prediction Probability</h3>
+<input id="predMatch" placeholder="Match e.g. Arsenal vs Chelsea">
+<select id="market"><option>Home Win</option><option>Draw</option><option>Away Win</option><option>Over 2.5</option><option>Under 2.5</option><option>Both Teams Score</option><option>Correct Score</option></select>
+<input id="predOdd" type="number" step="0.01" placeholder="Odd e.g. 1.85">
+<button onclick="predict()">Predict Probability</button><p id="predOut"></p></div>
 <div class="card"><h3 class="gold">Place Bet Direct</h3><div class="grid">
-<button onclick="openBook('1xBet')">1xBet</button>
-<button onclick="openBook('Bettomax')">Bettomax</button>
-<button onclick="openBook('betPawa')">betPawa</button>
-<button onclick="openBook('Nicebet')">Nicebet</button>
-<button onclick="openBook('SportyBet')">SportyBet</button>
-<button onclick="openBook('Premier Bet')">Premier Bet</button>
+<button onclick="openBook('1xBet')">1xBet</button><button onclick="openBook('Bettomax')">Bettomax</button>
+<button onclick="openBook('betPawa')">betPawa</button><button onclick="openBook('Nicebet')">Nicebet</button>
+<button onclick="openBook('SportyBet')">SportyBet</button><button onclick="openBook('Premier Bet')">Premier Bet</button>
 </div></div>
 </section>
 
-<section id="codes" class="page">
-<h2>🎟 Booking Codes</h2>
-<div id="allCodes"></div>
-</section>
+<section id="codes" class="page"><h2>🎟 Booking Codes</h2><div id="allCodes"></div></section>
 
 <section id="vip" class="page">
 <h2>👑 VIP Plans</h2>
-<div class="card"><h3 class="gold">Daily VIP</h3><p>Odds 2 - 3+</p><button onclick="buy('Daily VIP')">Buy Daily</button></div>
-<div class="card"><h3 class="gold">Weekly VIP</h3><p>Odds 3 - 4+</p><button onclick="buy('Weekly VIP')">Buy Weekly</button></div>
-<div class="card"><h3 class="gold">Monthly VIP</h3><p>Odds 4 - 5+</p><button onclick="buy('Monthly VIP')">Buy Monthly</button></div>
-<div class="card"><h3>Activate VIP</h3>
-<input id="actCode" placeholder="Enter activation code">
-<button onclick="activate()">Activate</button><p id="actMsg"></p></div>
-</section>
-
-<section id="stats" class="page">
-<h2>📊 Stats</h2>
-<div class="card"><h3 class="gold">Prediction Record</h3><p>Won: 0<br>Lost: 0<br>Pending: 0</p></div>
-</section>
-
-<section id="more" class="page">
-<h2>⚙ More</h2>
-<div class="card"><p><b>Account:</b> Guest</p><p id="accStatus">VIP not active</p>
-<button onclick="whatsapp()">WhatsApp Support</button>
-<button onclick="loginAdmin()">Open Admin</button></div>
-<div id="adminArea"></div>
-</section>
-
-<nav class="bottom">
-<button class="nav on" onclick="showPage('matches',this)">⚽<br>Matches</button>
-<button class="nav" onclick="showPage('codes',this)">🎟<br>Codes</button>
-<button class="nav" onclick="showPage('vip',this)">👑<br>VIP</button>
-<button class="nav" onclick="showPage('stats',this)">📊<br>Stats</button>
-<button class="nav" onclick="showPage('more',this)">⚙<br>More</button>
-</nav>
-
-<script>
-var admin=false;
-var CONFIG={whatsapp:'',adminPass:'1234'};
-var books={'1xBet':'https://1xbet.com.lr','Bettomax':'https://bettomax-lbr.com','betPawa':'https://www.betpawa.lr','Nicebet':'https://www.nicebet.com.lr','SportyBet':'https://www.sportybet.com','Premier Bet':'https://www.premierbet.com.lr'};
-var codes=[
-{plan:'Free',book:'1xBet',title:'Free Daily Odds',odd:'1.80',code:'EDIT123',status:'Pending'},
-{plan:'Daily',book:'1xBet',title:'Daily VIP',odd:'2.50',code:'EDIT456',status:'Pending'},
-{plan:'Weekly',book:'Bettomax',title:'Weekly VIP',odd:'3.50',code:'EDIT789',status:'Pending'}
-];
-function el(id){return document.getElementById(id)}
-function showPage(id,btn){
-document.querySelectorAll('.page').forEach(function(p){p.classList.remove('on')});
-el(id).classList.add('on');
-document.querySelectorAll('.nav').forEach(function(n){n.classList.remove('on')});
-if(btn)btn.classList.add('on');
-window.scrollTo(0,0);
-}
-function vipActive(){return admin||Number(localStorage.getItem('vipExp')||0)>Date.now()}
-function render(){
-var h='';
-codes.forEach(function(c){
-var see=c.plan=='Free'||vipActive();
-h+='<div class="card"><b class="gold">'+c.plan+' - '+c.status+'</b><h3>'+c.title+'</h3><p>'+c.book+' | Total Odds: <b class="gold">'+c.odd+'</b></p><div class="code">';
-h+=see?c.book+' Code: <b>'+c.code+'</b><button onclick="copyBet(\''+c.code+'\',\''+c.book+'\')">Copy & Bet</button>'
-:'🔒 <b class="gold">VIP Code Hidden</b><button onclick="showPage(\'vip\')">Unlock VIP</button>';
-h+='</div></div>';
-});
-el('allCodes').innerHTML=h;
-el('vipStatus').innerText=vipActive()?'VIP: Active 👑':'VIP: Not active';
-el('accStatus').innerText=vipActive()?'VIP active':'VIP not active';
-}
-function openBook(n){window.open(books[n],'_blank')}
-function copyBet(code,book){if(navigator.clipboard)navigator.clipboard.writeText(code);alert('Code copied: '+code);openBook(book)}
-function buy(plan){alert('Buy '+plan+'\nPay admin, then send payment screenshot on WhatsApp.');whatsapp()}
-function whatsapp(){if(CONFIG.whatsapp)window.open('https://wa.me/'+CONFIG.whatsapp,'_blank');else alert('Admin never set WhatsApp yet')}
-function activate(){
-var code=el('actCode').value.trim();
-if(!code){el('actMsg').innerText='Enter code';return}
-el('actMsg').innerText='Invalid or expired code';
-}
-function loginAdmin(){
-if(prompt('Admin Password')!==CONFIG.adminPass){alert('Wrong password');return}
-admin=true;render();
-el('adminArea').innerHTML='<div class="card"><h3 class="gold">Admin Mode ON</h3><button onclick="addCode()">Add Booking Code</button><button onclick="location.reload()">Close Admin</button></div>';
-alert('Admin Mode ON. All codes unlocked.');
-}
-function addCode(){
-var book=prompt('Bookie','1xBet');if(!book)return;
-var code=prompt('Booking Code');if(!code)return;
-codes.unshift({plan:prompt('Plan: Free, Daily, Weekly','Daily'),book:book,title:prompt('Title','VIP Code'),odd:prompt('Total Odds','2.50'),code:code,status:'Pending'});
-render();showPage('codes');
-}
-render();
-</script>
-</body></html>
+<div class="card"><h3
