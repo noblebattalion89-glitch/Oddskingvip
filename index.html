@@ -175,4 +175,10 @@ let h=[...document.querySelectorAll("h1,h2,h3,div")].find(e=>e.children.length==
 if(!h)return;let d=document.createElement("div");d.id="okPrices";
 d.innerHTML='<div style="background:#0b2a4a;border:1px solid #f5c518;border-radius:14px;padding:14px;margin:14px 0;line-height:2"><b>👑 VIP Prices</b><br>📅 Daily: <b>$4 USD / USDT</b><br>📅 Weekly: <b>$8 USD / USDT</b><br>📅 Monthly: <b>$15 USD / USDT</b><br><small>Or equivalent in Liberian Dollars (LRD)</small></div>';
 h.after(d)},500);
+</script><script>
+setInterval(()=>{
+document.querySelectorAll("*").forEach(e=>{
+if(e.children.length==0 && /^[A-Z]$/.test(e.textContent.trim())) e.remove();
+});
+},500);
 </script></body></html>
