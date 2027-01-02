@@ -145,7 +145,7 @@ let verdict=base>=70?"🔥 Strong chance":base>=55?"✅ Good chance":base>=40?"�
 $("predResult").innerHTML='<div class="prob">'+base+'%</div><p class="center"><b>'+h+' vs '+a+'</b><br>'+m+'<br>'+verdict+'</p>'}
 async function loadLive(){$("liveBox").innerHTML="Loading matches...";
 try{let d=new Date().toISOString().slice(0,10);
-let r=await fetch("https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d="+d+"&s=Soccer");
+let r=await fetch("https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d="+d+"&s=Soccer");
 let j=await r.json(),ev=j.events||[];
 if(!ev.length){$("liveBox").innerHTML="No matches found today.";return}
 $("liveBox").innerHTML=ev.slice(0,40).map(e=>'<div class="game"><span class="badge">'+(e.strLeague||"")+'</span><div class="teams"><div class="team">'+(e.strHomeTeamBadge?'<img src="'+e.strHomeTeamBadge+'">':"🛡️")+'<br><b>'+e.strHomeTeam+'</b></div><div><div class="score">'+(e.intHomeScore??"-")+" - "+(e.intAwayScore??"-")+'</div><div class="small">'+(e.strStatus||e.strTime||"")+'</div></div><div class="team">'+(e.strAwayTeamBadge?'<img src="'+e.strAwayTeamBadge+'">':"🛡️")+'<br><b>'+e.strAwayTeam+'</b></div></div><button class="btn2" onclick="useMatch(\''+e.strHomeTeam.replaceAll("'","")+'\',\''+e.strAwayTeam.replaceAll("'","")+'\')">Predict This Match</button></div>').join("");
