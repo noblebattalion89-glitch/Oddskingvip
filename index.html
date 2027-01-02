@@ -104,7 +104,7 @@ if(exp&&Date.now()<exp){document.getElementById('vipStatus').innerText='VIP: Act
 document.getElementById('vipTicket').innerHTML='<p class="green">✅ VIP open. Go Codes page see today VIP ticket.</p>';
 loadVipCodes()}}
 function loadVipCodes(){document.getElementById('vipCodes').innerHTML='Loading codes...';
-fetch('https://docs.google.com/spreadsheets/d/1vIj3dWBISo9OuXxHJ4F01E9qSbCBDZgG2ebntzDHs8M/gviz/tq?tqx=out:csv')
+fetch('https://docs.google.com/spreadsheets/d/1vIj3dWBISo9OuXxHJ4F01E9qSbCBDZgG2ebntzDHs8M/export?format=csv&gid=0'
 .then(r=>r.text()).then(t=>{let rows=t.trim().split('\n').slice(1),h='';
 rows.forEach(r=>{let c=r.split(',').map(x=>x.replaceAll('"','').trim());
 if(c[0])h+=`<div class="card vip"><h3>${c[1]||'VIP Ticket'}</h3><p>${c[2]||''}</p><h2>${c[0]}</h2><p>${c[3]||''}</p><button onclick="navigator.clipboard.writeText('${c[0]}');alert('Copied!')">Copy Code</button></div>`});
