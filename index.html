@@ -138,4 +138,14 @@ else h+=card;
 document.getElementById('vipCodes').innerHTML=free+virt+(exp>new Date().getTime()?h:'<div class="card"><h2>🔒 VIP Codes Locked</h2></div>');
 }catch(e){console.log(e);}
 }
-loadVipCodes();async function loadVipCodes(){try{const res=await fetch('https://docs.google.com/spreadsheets/d/1vIj3dWBISo9OuXxHJ4F01E9qSbCBDZgG2ebntzDHs8M/export?format=csv&gid=0');const text=await res.text();let rows=text.trim().split('\n').slice(1);let free='',virt='',h='';rows.forEach(r=>{let c=r.split(',');if(!c[1])return;let type=c[0].trim().toUpperCase();let card=`<div class="card"><h3 style="font-size:26px">${c[2]}</h3><p style="font-size:22px">${c[3]} - ${c[4]}</p><p style="font-size:20px">${c[5]}</p><h2 style="font-size:34px">${c[1]}</h2><button style="font-size:20px;padding:14px" onclick="navigator.clipboard.writeText('${c[1]}');alert('Code Copied!')">Copy Code</button></div>`;if(type=='FREE'){free+=card;}else if(type=='VIRTUAL'){virt+=card;}else h+=card;});document.getElementById('vipCodes').innerHTML=free+virt+((typeof exp!=='undefined'&&exp>new Date().getTime())?h:'<div class="card"><h2>VIP Codes Locked</h2></div>');}catch(e){console.log(e);}}loadVipCodes();setInterval(()=>load(current),60000);</script></body></html>
+loadVipCodes();async function loadVipCodes(){try{const res=await fetch('https://docs.google.com/spreadsheets/d/1vIj3dWBISo9OuXxHJ4F01E9qSbCBDZgG2ebntzDHs8M/export?format=csv&gid=0');const text=await res.text();let rows=text.trim().split('\n').slice(1);let free='',virt='',h='';rows.forEach(r=>{let c=r.split(',');if(!c[1])return;let type=c[0].trim().toUpperCase();let card=`<div class="card"><h3 style="font-size:26px">${c[2]}</h3><p style="font-size:22px">${c[3]} - ${c[4]}</p><p style="font-size:20px">${c[5]}</p><h2 style="font-size:34px">${c[1]}</h2><button style="font-size:20px;padding:14px" onclick="navigator.clipboard.writeText('${c[1]}');alert('Code Copied!')">Copy Code</button></div>`;if(type=='FREE'){free+=card;}else if(type=='VIRTUAL'){virt+=card;}else h+=card;});document.getElementById('vipCodes').innerHTML=free+virt+((typeof exp!=='undefined'&&exp>new Date().getTime())?h:'<div class="card"><h2>VIP Codes Locked</h2></div>');}catch(e){console.log(e);}}loadVipCodes();setInterval(()=>load(current),60000);</script><script>
+setTimeout(function(){
+  document.querySelectorAll('div').forEach(function(e){
+    if(e.textContent.trim()=='Loading matches...'){
+      e.style.display='none';
+    }
+  });
+  var b=document.querySelector('.bottom');
+  if(b){b.style.zIndex='99999';b.style.pointerEvents='auto';}
+},2000);
+</script></body></html>
