@@ -200,4 +200,7 @@ b.style.cssText="width:auto;display:block;margin:8px 0;padding:10px 14px;border-
 b.onclick=()=>{navigator.clipboard.writeText(x[1]);b.textContent="✅ Copied!"};
 d.appendChild(b)});
 p.after(d)},500);
+</script><script>
+setInterval(()=>{let b=document.getElementById("okShare");let p=document.getElementById("okPrices");
+if(b)b.style.display=(p&&p.offsetParent)?"none":"block"},500);
 </script></body></html>
